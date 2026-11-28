@@ -71,6 +71,36 @@ import { SITE_TITLE, SITE_TITLE_EN } from '../../consts';
 						</span>
 					</div>
 				</a>
+				<a class="project-card" href="/cara-o-cruz" aria-labelledby="coin-toss-title">
+					<div class="project-cover coin-cover">
+						<img
+							class="coin-project-image"
+							src="/images/cara-o-cruz.png"
+							alt=""
+							aria-hidden="true"
+						/>
+						<span class="project-type" data-i18n-es="Moneda" data-i18n-en="Coin">Juego</span>
+					</div>
+					<div class="project-content">
+						<h2 id="coin-toss-title" data-i18n-es="Cara o cruz" data-i18n-en="Heads or tails">
+							Cara o cruz
+						</h2>
+						<p>
+							<span
+								data-i18n-es="Lanza la moneda y deja que la suerte decida: ¿cara o cruz?"
+								data-i18n-en="Flip the coin and let chance decide: heads or tails?"
+							>Lanza la moneda y deja que la suerte decida: ¿cara o cruz?</span>
+						</p>
+						<ul class="tag-list" aria-label="Temas" data-i18n-aria-label-es="Temas" data-i18n-aria-label-en="Topics">
+							<li data-i18n-es="Azar" data-i18n-en="Chance">Azar</li>
+							<li data-i18n-es="Moneda" data-i18n-en="Coin">Moneda</li>
+						</ul>
+						<span class="explore-link">
+							<span data-i18n-es="Explorar" data-i18n-en="Explore">Explorar</span>
+							<span aria-hidden="true">↗</span>
+						</span>
+					</div>
+				</a>
 				<a class="project-card" href="/selector-aleatorio" aria-labelledby="random-selector-title">
 					<div class="project-cover selector-cover">
 						<div class="selector-symbols" aria-hidden="true">
@@ -194,6 +224,26 @@ import { SITE_TITLE, SITE_TITLE_EN } from '../../consts';
 	.project-cover::after {
 		width: 280px;
 		height: 280px;
+	}
+
+	.coin-cover {
+		background:
+			radial-gradient(circle at 50% 50%, rgba(245, 190, 73, 0.18), transparent 42%),
+			linear-gradient(135deg, #292319, #171923 78%);
+	}
+
+	.coin-cover::before,
+	.coin-cover::after {
+		border-color: rgba(245, 190, 73, 0.13);
+	}
+
+	.coin-project-image {
+		position: relative;
+		z-index: 1;
+		width: min(78%, 330px);
+		height: 165px;
+		object-fit: contain;
+		filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.28));
 	}
 
 	.game-symbols {

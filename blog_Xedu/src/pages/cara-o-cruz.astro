@@ -1,0 +1,442 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import ProjectBackLink from '../components/ProjectBackLink.astro';
+import { getCurrentLanguage, type Language } from '../i18n';
+import { SITE_TITLE, SITE_TITLE_EN } from '../consts';
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<BaseHead
+			title={`Cara o cruz | ${SITE_TITLE}`}
+			titleEn={`Heads or tails | ${SITE_TITLE_EN}`}
+			description="Lanza una moneda y deja que el azar decida entre cara y cruz."
+			descriptionEn="Flip a coin and let chance decide between heads and tails."
+		/>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="project-intro">
+				<p class="eyebrow" data-i18n-es="Proyecto" data-i18n-en="Project">Proyecto</p>
+				<h1 data-i18n-es="Cara o cruz" data-i18n-en="Heads or tails">Cara o cruz</h1>
+				<div class="project-back-slot">
+					<ProjectBackLink />
+				</div>
+				<p class="intro-text">
+					<span
+						data-i18n-es="Un lanzamiento de moneda para resolverlo al azar. ¿Qué saldrá esta vez?"
+						data-i18n-en="A coin toss to leave it to chance. What will it be this time?"
+					>Un lanzamiento de moneda para resolverlo al azar. ¿Qué saldrá esta vez?</span>
+				</p>
+			</section>
+
+			<section
+				class="coin-game"
+				aria-labelledby="coin-question"
+				data-i18n-aria-label-es="Juego de cara o cruz"
+				data-i18n-aria-label-en="Heads or tails game"
+			>
+				<h2 id="coin-question" data-i18n-es="¿Cara o cruz?" data-i18n-en="Heads or tails?">
+					¿Cara o cruz?
+				</h2>
+
+				<div class="coin-stage" data-coin-stage aria-busy="false">
+					<div class="coin" data-coin data-side="heads">
+						<div class="coin-spinner">
+							<img src="/images/cara-o-cruz-giro.gif" alt="" aria-hidden="true" />
+						</div>
+						<div class="coin-face coin-face-heads">
+							<img src="/images/cara-o-cruz-cara.png" alt="" aria-hidden="true" />
+						</div>
+						<div class="coin-face coin-face-tails">
+							<img src="/images/cara-o-cruz-cruz.png" alt="" aria-hidden="true" />
+						</div>
+					</div>
+					<div class="confetti" data-confetti aria-hidden="true">
+						<img src="/images/confeti-explosion.gif" alt="" />
+					</div>
+				</div>
+
+				<p class="coin-result" data-coin-result hidden></p>
+				<p
+					class="coin-status"
+					data-coin-status
+					role="status"
+					aria-live="polite"
+					data-i18n-es="Pulsa el botón para lanzar la moneda."
+					data-i18n-en="Press the button to flip the coin."
+				>
+					Pulsa el botón para lanzar la moneda.
+				</p>
+				<button class="flip-button" type="button" data-flip>
+					<span aria-hidden="true">↻</span>
+					<span data-i18n-es="Lanzar moneda" data-i18n-en="Flip the coin">Lanzar moneda</span>
+				</button>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<script>
+	import { getCurrentLanguage, type Language } from '../i18n';
+
+	type Side = 'heads' | 'tails';
+
+	const coin = document.querySelector<HTMLElement>('[data-coin]');
+	const coinSpinnerImage = document.querySelector<HTMLImageElement>('.coin-spinner img');
+	const stage = document.querySelector<HTMLElement>('[data-coin-stage]');
+	const flipButton = document.querySelector<HTMLButtonElement>('[data-flip]');
+	const status = document.querySelector<HTMLElement>('[data-coin-status]');
+	const result = document.querySelector<HTMLElement>('[data-coin-result]');
+	const confetti = document.querySelector<HTMLElement>('[data-confetti]');
+
+	if (!coin || !coinSpinnerImage || !stage || !flipButton || !status || !result || !confetti) {
+		throw new Error('No se han encontrado todos los elementos del lanzamiento de moneda.');
+	}
+
+	const messages: Record<Language, { idle: string; spinning: string; heads: string; tails: string }> = {
+		es: {
+			idle: 'Pulsa el botón para lanzar la moneda.',
+			spinning: 'La moneda está girando…',
+		},
+		en: {
+			idle: 'Press the button to flip the coin.',
+			spinning: 'The coin is flipping…',
+			heads: 'It’s heads!',
+			tails: 'It’s tails!',
+		},
+	};
+	const resultLabels: Record<Language, Record<Side, string>> = {
+		es: { heads: '¡Cara!', tails: '¡Cruz!' },
+		en: { heads: 'Heads!', tails: 'Tails!' },
+	};
+	let isFlipping = false;
+	let lastResult: Side | null = null;
+
+	function updateText() {
+		const language = getCurrentLanguage();
+		status.textContent = isFlipping
+			? messages[language].spinning
+			: lastResult
+				? messages[language][lastResult]
+				: messages[language].idle;
+
+		if (lastResult) {
+			result.textContent = resultLabels[language][lastResult];
+		}
+	}
+
+	function burstConfetti() {
+		confetti.classList.remove('is-active');
+		void confetti.offsetWidth;
+		confetti.classList.add('is-active');
+		window.setTimeout(() => confetti.classList.remove('is-active'), 1200);
+	}
+
+	flipButton.addEventListener('click', () => {
+		if (isFlipping) return;
+
+		isFlipping = true;
+		const outcome: Side = Math.random() < 0.5 ? 'heads' : 'tails';
+		lastResult = outcome;
+		flipButton.disabled = true;
+		stage.setAttribute('aria-busy', 'true');
+		result.hidden = true;
+		result.textContent = '';
+		confetti.classList.remove('is-active');
+		coin.classList.remove('is-flipping');
+		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (reduceMotion) {
+			coin.dataset.side = outcome;
+		} else {
+			delete coin.dataset.side;
+			coinSpinnerImage.src = `/images/cara-o-cruz-giro.gif?roll=${Date.now()}`;
+			coin.classList.add('is-flipping');
+		}
+		updateText();
+
+		const duration = reduceMotion ? 60 : 1920;
+		window.setTimeout(() => {
+			isFlipping = false;
+			flipButton.disabled = false;
+			stage.setAttribute('aria-busy', 'false');
+			coin.classList.remove('is-flipping');
+			coin.dataset.side = outcome;
+			result.hidden = false;
+			updateText();
+			burstConfetti();
+		}, duration);
+	});
+
+	document.addEventListener('site:languagechange', updateText);
+</script>
+
+<style>
+	main {
+		padding-top: 62px;
+	}
+
+	.project-intro {
+		display: grid;
+		grid-template-areas:
+			"eyebrow back"
+			"title back"
+			"description description";
+		grid-template-columns: minmax(0, 1fr) auto;
+		column-gap: 24px;
+		max-width: 1220px;
+		margin: 0 auto 40px;
+		text-align: left;
+	}
+
+	.eyebrow {
+		grid-area: eyebrow;
+		margin: 0 0 12px;
+		color: var(--cyan);
+		font-family: var(--font-mono);
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.2em;
+		text-transform: uppercase;
+	}
+
+	.project-intro h1 {
+		grid-area: title;
+		margin: 0;
+		font-size: clamp(40px, 5vw, 68px);
+		letter-spacing: -0.06em;
+		line-height: 1.02;
+	}
+
+	.project-back-slot {
+		display: flex;
+		grid-area: back;
+		align-items: center;
+		justify-content: flex-end;
+	}
+
+	.intro-text {
+		grid-area: description;
+		max-width: 680px;
+		margin: 16px 0 0;
+		color: var(--text-muted);
+		font-size: 17px;
+	}
+
+	.coin-game {
+		max-width: 820px;
+		margin: 0 auto;
+		padding: clamp(24px, 5vw, 42px);
+		border: 1px solid var(--border);
+		border-radius: 18px;
+		background:
+			radial-gradient(ellipse at 50% 0, rgba(245, 190, 73, 0.09), transparent 55%),
+			rgba(255, 255, 255, 0.025);
+		text-align: center;
+	}
+
+	.project-number {
+		margin: 0 0 7px;
+		color: var(--cyan);
+		font-family: var(--font-mono);
+		font-size: 10px;
+		font-weight: 600;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+	}
+
+	.coin-game h2 {
+		margin: 0;
+		font-size: clamp(25px, 4vw, 34px);
+		letter-spacing: -0.04em;
+	}
+
+	.coin-stage {
+		position: relative;
+		display: grid;
+		min-height: 300px;
+		place-items: center;
+		margin: 12px 0 8px;
+	}
+
+	.coin {
+		position: relative;
+		width: clamp(190px, 38vw, 260px);
+		aspect-ratio: 1;
+		filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.22));
+	}
+
+	.coin-face {
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+		border-radius: 50%;
+		display: none;
+		backface-visibility: hidden;
+		-webkit-backface-visibility: hidden;
+	}
+
+	.coin[data-side='heads'] .coin-face-heads {
+		display: block;
+	}
+
+	.coin-spinner {
+		position: absolute;
+		inset: 0;
+		display: none;
+	}
+
+	.coin-spinner img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+	}
+
+	.coin.is-flipping .coin-face {
+		display: none;
+	}
+
+	.coin.is-flipping .coin-spinner {
+		display: block;
+	}
+
+	.coin-face img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+	}
+
+	.coin-face-tails {
+		transform: rotateY(180deg);
+	}
+
+	.coin[data-side='tails'] .coin-face-tails {
+		display: block;
+		transform: none;
+	}
+
+	.confetti {
+		position: absolute;
+		inset: 0;
+		z-index: 2;
+		display: grid;
+		place-items: center;
+		pointer-events: none;
+		visibility: hidden;
+	}
+
+	.confetti img {
+		display: block;
+		width: min(440px, 90vw);
+		height: auto;
+	}
+
+	.confetti.is-active {
+		visibility: visible;
+		animation: confetti-burst 1050ms cubic-bezier(0.12, 0.6, 0.32, 1) both;
+	}
+
+	@keyframes confetti-burst {
+		0% {
+			opacity: 0;
+			transform: scale(0.06);
+		}
+		15% {
+			opacity: 1;
+			transform: scale(0.3);
+		}
+		75% {
+			opacity: 1;
+			transform: scale(1);
+		}
+		100% {
+			opacity: 0;
+			transform: scale(1.18);
+		}
+	}
+
+	.coin-result {
+		margin: 0;
+		color: #ffd166;
+		font-size: clamp(30px, 5vw, 42px);
+		font-weight: 800;
+		letter-spacing: -0.04em;
+	}
+
+	.coin-status {
+		min-height: 23px;
+		margin: 12px 0 18px;
+		color: var(--text-muted);
+		font-size: 14px;
+	}
+
+	.flip-button {
+		display: inline-flex;
+		min-width: 205px;
+		min-height: 48px;
+		align-items: center;
+		justify-content: center;
+		gap: 9px;
+		padding: 0 22px;
+		color: #171309;
+		border: 0;
+		border-radius: 999px;
+		background: linear-gradient(110deg, #ffd166, #f3b84e);
+		font: inherit;
+		font-size: 13px;
+		font-weight: 700;
+		cursor: pointer;
+		transition: filter 160ms ease, transform 160ms ease;
+	}
+
+	.flip-button:hover:not(:disabled) {
+		transform: translateY(-2px);
+		filter: brightness(1.08);
+	}
+
+	.flip-button:focus-visible {
+		outline: 2px solid var(--cyan);
+		outline-offset: 4px;
+	}
+
+	.flip-button:disabled {
+		cursor: wait;
+		opacity: 0.7;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.confetti.is-active {
+			animation-duration: 200ms;
+		}
+	}
+
+	@media (max-width: 600px) {
+		main {
+			padding-top: 44px;
+		}
+
+		.project-intro {
+			grid-template-areas:
+				"eyebrow back"
+				"title title"
+				"description description";
+			column-gap: 12px;
+			margin-bottom: 28px;
+		}
+
+		.intro-text {
+			font-size: 15px;
+		}
+
+		.coin-stage {
+			min-height: 250px;
+		}
+	}
+</style>
