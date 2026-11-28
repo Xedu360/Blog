@@ -15,7 +15,7 @@ function translatePage(language: Language) {
 		element.textContent = element.getAttribute(`data-i18n-${language}`) ?? '';
 	});
 
-	const localizedAttributes = ['aria-label', 'alt', 'content', 'placeholder', 'title'];
+	const localizedAttributes = ['aria-label', 'alt', 'content', 'placeholder', 'title', 'href'];
 	localizedAttributes.forEach((attribute) => {
 		document
 			.querySelectorAll<Element>(`[data-i18n-${attribute}-es][data-i18n-${attribute}-en]`)
@@ -23,6 +23,15 @@ function translatePage(language: Language) {
 				const value = element.getAttribute(`data-i18n-${attribute}-${language}`);
 				if (value !== null) element.setAttribute(attribute, value);
 			});
+	});
+
+	document.querySelectorAll<HTMLImageElement>('img[data-i18n-src-es][data-i18n-src-en]').forEach((element) => {
+		const value = element.getAttribute(`data-i18n-src-${language}`);
+		if (value !== null) element.setAttribute('src', value);
+	});
+
+	document.querySelectorAll<HTMLElement>('[data-cv-language]').forEach((element) => {
+		element.hidden = element.dataset.cvLanguage !== language;
 	});
 
 	document.querySelectorAll<HTMLElement>('[data-i18n-date][datetime]').forEach((element) => {
