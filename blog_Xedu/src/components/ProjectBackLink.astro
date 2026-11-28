@@ -1,0 +1,48 @@
+<nav class="project-back-nav" aria-label="Navegación del proyecto">
+	<a class="project-back-link" href="/proyectos">
+		<span aria-hidden="true">←</span>
+		Volver a proyectos
+	</a>
+</nav>
+
+<style>
+	.project-back-nav {
+		display: flex;
+		justify-content: flex-end;
+		margin-bottom: 20px;
+	}
+
+	.project-back-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 9px;
+		padding: 9px 14px;
+		color: var(--cyan-light);
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		background: rgba(255, 255, 255, 0.025);
+		font-family: var(--font-mono);
+		font-size: 10px;
+		letter-spacing: 0.12em;
+		text-decoration: none;
+		text-transform: uppercase;
+		transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+	}
+
+	.project-back-link:hover {
+		color: var(--text);
+		border-color: rgba(56, 200, 214, 0.45);
+		background: rgba(56, 200, 214, 0.06);
+	}
+
+	.project-back-link:focus-visible {
+		outline: 2px solid var(--cyan);
+		outline-offset: 3px;
+	}
+
+	@media (max-width: 600px) {
+		.project-back-nav {
+			margin-bottom: 16px;
+		}
+	}
+</style>

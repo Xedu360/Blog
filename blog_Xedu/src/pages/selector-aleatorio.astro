@@ -2,6 +2,7 @@
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import ProjectBackLink from '../components/ProjectBackLink.astro';
 import { SITE_TITLE } from '../consts';
 ---
 
@@ -16,8 +17,9 @@ import { SITE_TITLE } from '../consts';
 	<body>
 		<Header />
 		<main>
+			<ProjectBackLink />
 			<section class="project-intro">
-				<p class="eyebrow">Proyecto <span>·</span> herramienta</p>
+				<p class="eyebrow">Proyecto</p>
 				<h1>Seleccionador aleatorio</h1>
 				<p>
 					Añade palabras o frases, indica cuántas quieres elegir y deja que el azar decida.
@@ -251,8 +253,9 @@ import { SITE_TITLE } from '../consts';
 	}
 
 	.project-intro {
-		max-width: 860px;
-		margin: 0 auto 34px;
+		max-width: 1220px;
+		margin: 0 auto 40px;
+		text-align: left;
 	}
 
 	.eyebrow,
@@ -260,7 +263,7 @@ import { SITE_TITLE } from '../consts';
 		margin: 0 0 12px;
 		color: var(--cyan);
 		font-family: var(--font-mono);
-		font-size: 10px;
+		font-size: 11px;
 		font-weight: 600;
 		letter-spacing: 0.2em;
 		text-transform: uppercase;
@@ -272,15 +275,16 @@ import { SITE_TITLE } from '../consts';
 
 	.project-intro h1 {
 		margin: 0;
-		font-size: clamp(38px, 5vw, 64px);
+		font-size: clamp(40px, 5vw, 68px);
 		letter-spacing: -0.06em;
+		line-height: 1.02;
 	}
 
 	.project-intro > p:last-child {
-		max-width: 630px;
-		margin: 14px 0 0;
+		max-width: 680px;
+		margin: 16px 0 0;
 		color: var(--text-muted);
-		font-size: 16px;
+		font-size: 17px;
 	}
 
 	.selector-panel {
@@ -513,6 +517,10 @@ import { SITE_TITLE } from '../consts';
 
 		.project-intro > p:last-child {
 			font-size: 15px;
+		}
+
+		.project-intro {
+			margin-bottom: 28px;
 		}
 
 		.options-heading {
