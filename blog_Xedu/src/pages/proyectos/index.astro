@@ -1,0 +1,297 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import { SITE_TITLE } from '../../consts';
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<BaseHead
+			title={`Proyectos | ${SITE_TITLE}`}
+			description="Juegos, herramientas y experimentos interactivos creados por Xedu."
+		/>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="projects-intro">
+				<p class="eyebrow">Proyectos <span>·</span> experimentos</p>
+				<h1>Cosas que he construido para entender algo.</h1>
+				<p class="intro-text">
+					Herramientas, visualizaciones y experimentos que nacieron de una pregunta incómoda. Algunos se
+					usan, otros solo me divirtieron.
+				</p>
+			</section>
+
+			<section class="project-grid" aria-label="Proyectos disponibles">
+				<a class="project-card" href="/juego" aria-labelledby="rock-paper-scissors-title">
+					<div class="project-cover">
+						<div class="game-symbols" aria-hidden="true">
+							<span>✊</span>
+							<span>✋</span>
+							<span>✌️</span>
+						</div>
+						<span class="project-type">Juego</span>
+					</div>
+					<div class="project-content">
+						<h2 id="rock-paper-scissors-title">Piedra, papel o tijeras</h2>
+						<p>
+							Un juego interactivo contra la máquina con marcador, animaciones y algo de espectáculo.
+						</p>
+						<ul class="tag-list" aria-label="Tecnologías y temas">
+							<li>Interacción</li>
+							<li>Probabilidad</li>
+						</ul>
+						<span class="explore-link">Explorar <span aria-hidden="true">↗</span></span>
+					</div>
+				</a>
+				<a class="project-card" href="/selector-aleatorio" aria-labelledby="random-selector-title">
+					<div class="project-cover selector-cover">
+						<div class="selector-symbols" aria-hidden="true">
+							<span>A</span>
+							<span>?</span>
+							<span>C</span>
+						</div>
+						<span class="project-type">Herramienta</span>
+					</div>
+					<div class="project-content">
+						<h2 id="random-selector-title">Seleccionador aleatorio</h2>
+						<p>
+							Escribe una lista de posibilidades, elige cuántas quieres y deja que el azar seleccione
+							por ti.
+						</p>
+						<ul class="tag-list" aria-label="Temas">
+							<li>Sorteo</li>
+							<li>Decisiones</li>
+						</ul>
+						<span class="explore-link">Explorar <span aria-hidden="true">↗</span></span>
+					</div>
+				</a>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	main {
+		padding-top: 70px;
+	}
+
+	.projects-intro {
+		max-width: 860px;
+		margin-bottom: 42px;
+	}
+
+	.eyebrow {
+		margin-bottom: 12px;
+		color: var(--cyan);
+		font-family: var(--font-mono);
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.2em;
+		text-transform: uppercase;
+	}
+
+	.eyebrow span {
+		color: var(--muted);
+	}
+
+	h1 {
+		margin: 0;
+		font-size: clamp(38px, 5vw, 64px);
+		letter-spacing: -0.06em;
+		line-height: 1.05;
+	}
+
+	.intro-text {
+		max-width: 650px;
+		margin: 18px 0 0;
+		color: var(--text-muted);
+		font-size: 17px;
+	}
+
+	.project-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+		gap: 22px;
+	}
+
+	.project-card {
+		overflow: hidden;
+		color: inherit;
+		border: 1px solid var(--border);
+		border-radius: 14px;
+		background: rgba(255, 255, 255, 0.025);
+		text-decoration: none;
+		transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+	}
+
+	.project-card:hover {
+		transform: translateY(-4px);
+		border-color: rgba(56, 200, 214, 0.45);
+		background: rgba(255, 255, 255, 0.045);
+	}
+
+	.project-card:focus-visible {
+		outline: 2px solid var(--cyan);
+		outline-offset: 4px;
+	}
+
+	.project-cover {
+		position: relative;
+		display: grid;
+		min-height: 210px;
+		place-items: center;
+		overflow: hidden;
+		background:
+			radial-gradient(circle at 50% 50%, rgba(56, 200, 214, 0.2), transparent 38%),
+			linear-gradient(135deg, #10232c, #191723 78%);
+	}
+
+	.project-cover::before,
+	.project-cover::after {
+		position: absolute;
+		width: 200px;
+		height: 200px;
+		border: 1px solid rgba(126, 212, 219, 0.1);
+		border-radius: 50%;
+		content: '';
+	}
+
+	.project-cover::after {
+		width: 280px;
+		height: 280px;
+	}
+
+	.game-symbols {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		gap: 18px;
+		font-size: 38px;
+		filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
+	}
+
+	.game-symbols span:nth-child(2) {
+		transform: translateY(-14px);
+	}
+
+	.selector-cover {
+		background:
+			radial-gradient(circle at 50% 50%, rgba(147, 112, 219, 0.21), transparent 40%),
+			linear-gradient(135deg, #201735, #111e2a 78%);
+	}
+
+	.selector-cover::before,
+	.selector-cover::after {
+		border-color: rgba(179, 150, 232, 0.13);
+	}
+
+	.selector-symbols {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		gap: 15px;
+		color: #d6c6f4;
+		font-family: var(--font-mono);
+		font-size: 30px;
+		font-weight: 700;
+	}
+
+	.selector-symbols span {
+		display: grid;
+		width: 54px;
+		height: 54px;
+		place-items: center;
+		border: 1px solid rgba(198, 173, 239, 0.25);
+		border-radius: 12px;
+		background: rgba(15, 13, 24, 0.62);
+		box-shadow: 0 8px 26px rgba(0, 0, 0, 0.18);
+	}
+
+	.selector-symbols span:nth-child(2) {
+		transform: translateY(-12px);
+		color: var(--cyan-light);
+	}
+
+	.project-type {
+		position: absolute;
+		bottom: 14px;
+		left: 16px;
+		z-index: 1;
+		padding: 6px 10px;
+		color: var(--cyan-light);
+		border: 1px solid rgba(56, 200, 214, 0.25);
+		border-radius: 999px;
+		background: rgba(10, 14, 19, 0.76);
+		font-family: var(--font-mono);
+		font-size: 9px;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+
+	.project-content {
+		padding: 20px;
+	}
+
+	.project-content h2 {
+		margin: 0;
+		font-size: 21px;
+		letter-spacing: -0.03em;
+	}
+
+	.project-content > p {
+		min-height: 48px;
+		margin: 9px 0 16px;
+		color: var(--text-muted);
+		font-size: 14px;
+		line-height: 1.65;
+	}
+
+	.tag-list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.tag-list li {
+		padding: 5px 9px;
+		color: var(--text-muted);
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		font-family: var(--font-mono);
+		font-size: 9px;
+	}
+
+	.explore-link {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-top: 20px;
+		padding-top: 14px;
+		color: var(--cyan-light);
+		border-top: 1px solid var(--border);
+		font-family: var(--font-mono);
+		font-size: 10px;
+		letter-spacing: 0.13em;
+		text-transform: uppercase;
+	}
+
+	@media (max-width: 600px) {
+		main {
+			padding-top: 48px;
+		}
+
+		.intro-text {
+			font-size: 15px;
+		}
+	}
+</style>

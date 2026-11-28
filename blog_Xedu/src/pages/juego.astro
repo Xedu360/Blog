@@ -1,0 +1,751 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<BaseHead title={`Piedra, papel o tijeras | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="projects-intro">
+				<p class="eyebrow">Proyecto</p>
+				<h1>Piedra, papel o tijeras</h1>
+				<p class="intro-text">
+					Un experimento interactivo de probabilidad básica: tres jugadas, un oponente aleatorio y un
+					marcador que se actualiza en tiempo real.
+				</p>
+			</section>
+
+			<section class="game-card" id="piedra-papel-tijera" aria-labelledby="game-title">
+				<div class="game-heading">
+					<div>
+						<p class="project-number">Interactivo</p>
+						<h2 id="game-title">Piedra, papel o tijeras</h2>
+					</div>
+					<span class="opponent-badge"><span aria-hidden="true">⚙</span> Oponente aleatorio</span>
+				</div>
+
+				<div class="scoreboard" aria-label="Estadísticas de partida">
+					<div class="score score-win">
+						<strong data-wins>0</strong>
+						<span>Victorias</span>
+					</div>
+					<div class="score score-loss">
+						<strong data-losses>0</strong>
+						<span>Derrotas</span>
+					</div>
+					<div class="score score-draw">
+						<strong data-draws>0</strong>
+						<span>Empates</span>
+					</div>
+				</div>
+
+				<div class="duel" aria-label="Jugadas de la ronda">
+					<div class="player-card">
+						<p>Tú</p>
+						<strong data-player-symbol aria-hidden="true">—</strong>
+						<p data-player-label>Sin jugada</p>
+					</div>
+					<span class="versus" aria-hidden="true">vs</span>
+					<div class="player-card">
+						<p>Máquina</p>
+						<strong data-machine-symbol aria-hidden="true">—</strong>
+						<p data-machine-label>Sin jugada</p>
+					</div>
+				</div>
+
+				<p class="game-status" data-game-status role="status" aria-live="polite">
+					Selecciona una jugada. El marcador se actualiza al instante.
+				</p>
+
+				<div class="choices" aria-label="Elige tu jugada">
+					<button class="choice" type="button" data-choice="piedra" aria-pressed="false">
+						<span class="choice-icon" aria-hidden="true">✊</span>
+						<span>Piedra</span>
+					</button>
+					<button class="choice" type="button" data-choice="papel" aria-pressed="false">
+						<span class="choice-icon" aria-hidden="true">✋</span>
+						<span>Papel</span>
+					</button>
+					<button class="choice" type="button" data-choice="tijera" aria-pressed="false">
+						<span class="choice-icon" aria-hidden="true">✌️</span>
+						<span>Tijeras</span>
+					</button>
+				</div>
+
+				<div class="game-actions">
+					<button class="replay-button" type="button" data-replay disabled>
+						<span aria-hidden="true">↻</span> Volver a jugar
+					</button>
+					<button class="reset-button" type="button" data-reset>Reiniciar marcador</button>
+				</div>
+
+				<section class="history-section" data-history-section aria-label="Historial de partidas" hidden>
+					<p class="history-title">Últimas rondas</p>
+					<ol class="history-list" data-history-list></ol>
+				</section>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<script>
+	type Choice = 'piedra' | 'papel' | 'tijera';
+	type Outcome = 'win' | 'loss' | 'draw';
+
+	const choices: Choice[] = ['piedra', 'papel', 'tijera'];
+	const moves: Record<Choice, { label: string; emoji: string }> = {
+		piedra: { label: 'Piedra', emoji: '✊' },
+		papel: { label: 'Papel', emoji: '✋' },
+		tijera: { label: 'Tijeras', emoji: '✌️' },
+	};
+	const buttons = document.querySelectorAll<HTMLButtonElement>('[data-choice]');
+	const winsNode = document.querySelector<HTMLElement>('[data-wins]');
+	const lossesNode = document.querySelector<HTMLElement>('[data-losses]');
+	const drawsNode = document.querySelector<HTMLElement>('[data-draws]');
+	const playerSymbolNode = document.querySelector<HTMLElement>('[data-player-symbol]');
+	const playerLabelNode = document.querySelector<HTMLElement>('[data-player-label]');
+	const machineSymbolNode = document.querySelector<HTMLElement>('[data-machine-symbol]');
+	const machineLabelNode = document.querySelector<HTMLElement>('[data-machine-label]');
+	const gameStatusNode = document.querySelector<HTMLElement>('[data-game-status]');
+	const replayButton = document.querySelector<HTMLButtonElement>('[data-replay]');
+	const resetButton = document.querySelector<HTMLButtonElement>('[data-reset]');
+	const historySection = document.querySelector<HTMLElement>('[data-history-section]');
+	const historyList = document.querySelector<HTMLOListElement>('[data-history-list]');
+
+	if (
+		!winsNode ||
+		!lossesNode ||
+		!drawsNode ||
+		!playerSymbolNode ||
+		!playerLabelNode ||
+		!machineSymbolNode ||
+		!machineLabelNode ||
+		!gameStatusNode ||
+		!replayButton ||
+		!resetButton ||
+		!historySection ||
+		!historyList
+	) {
+		throw new Error('No se han encontrado todos los elementos del juego.');
+	}
+
+	type HistoryRound = {
+		player: Choice;
+		machine: Choice;
+		outcome: Outcome;
+	};
+
+	const outcomeLabels: Record<Outcome, string> = {
+		win: 'Victoria',
+		loss: 'Derrota',
+		draw: 'Empate',
+	};
+	const history: HistoryRound[] = [];
+	let wins = 0;
+	let losses = 0;
+	let draws = 0;
+	let rollingInterval: ReturnType<typeof setInterval> | undefined;
+	let finishTimeout: ReturnType<typeof setTimeout> | undefined;
+	let isRolling = false;
+
+	function randomChoice(): Choice {
+		return choices[Math.floor(Math.random() * choices.length)];
+	}
+
+	function getOutcome(player: Choice, machine: Choice): Outcome {
+		if (player === machine) return 'draw';
+		if (
+			(player === 'piedra' && machine === 'tijera') ||
+			(player === 'papel' && machine === 'piedra') ||
+			(player === 'tijera' && machine === 'papel')
+		) {
+			return 'win';
+		}
+		return 'loss';
+	}
+
+	function setChoiceButtonsDisabled(disabled: boolean) {
+		buttons.forEach((button) => {
+			button.disabled = disabled;
+		});
+	}
+
+	function renderHistory() {
+		historyList.replaceChildren();
+		history.forEach((round) => {
+			const item = document.createElement('li');
+			item.className = 'history-item';
+
+			const matchup = document.createElement('span');
+			matchup.className = 'history-matchup';
+			matchup.setAttribute(
+				'aria-label',
+				`Tú: ${moves[round.player].label}; máquina: ${moves[round.machine].label}`,
+			);
+			matchup.textContent = `${moves[round.player].emoji}  vs  ${moves[round.machine].emoji}`;
+
+			const outcome = document.createElement('span');
+			outcome.className = `history-outcome outcome-${round.outcome}`;
+			outcome.textContent = outcomeLabels[round.outcome];
+
+			item.append(matchup, outcome);
+			historyList.append(item);
+		});
+		historySection.hidden = history.length === 0;
+	}
+
+	function resetRound() {
+		if (rollingInterval !== undefined) window.clearInterval(rollingInterval);
+		if (finishTimeout !== undefined) window.clearTimeout(finishTimeout);
+		rollingInterval = undefined;
+		finishTimeout = undefined;
+		isRolling = false;
+
+		playerSymbolNode.textContent = '—';
+		playerLabelNode.textContent = 'Sin jugada';
+		machineSymbolNode.textContent = '—';
+		machineSymbolNode.classList.remove('is-rolling');
+		machineLabelNode.textContent = 'Sin jugada';
+		gameStatusNode.textContent = 'Selecciona una jugada. El marcador se actualiza al instante.';
+		gameStatusNode.removeAttribute('data-outcome');
+		replayButton.disabled = true;
+		setChoiceButtonsDisabled(false);
+		buttons.forEach((button) => button.setAttribute('aria-pressed', 'false'));
+	}
+
+	function play(playerChoice: Choice) {
+		if (isRolling) return;
+		isRolling = true;
+
+		const machineChoice = randomChoice();
+		playerSymbolNode.textContent = moves[playerChoice].emoji;
+		playerLabelNode.textContent = moves[playerChoice].label;
+		machineSymbolNode.textContent = moves[randomChoice()].emoji;
+		machineSymbolNode.classList.add('is-rolling');
+		machineLabelNode.textContent = 'Calculando…';
+		gameStatusNode.textContent = 'Generando respuesta…';
+		gameStatusNode.removeAttribute('data-outcome');
+		replayButton.disabled = false;
+		setChoiceButtonsDisabled(true);
+		buttons.forEach((button) => {
+			button.setAttribute('aria-pressed', String(button.dataset.choice === playerChoice));
+		});
+
+		rollingInterval = window.setInterval(() => {
+			machineSymbolNode.textContent = moves[randomChoice()].emoji;
+		}, 90);
+
+		finishTimeout = window.setTimeout(() => {
+			if (rollingInterval !== undefined) window.clearInterval(rollingInterval);
+			rollingInterval = undefined;
+			finishTimeout = undefined;
+			isRolling = false;
+
+			const outcome = getOutcome(playerChoice, machineChoice);
+			if (outcome === 'win') wins += 1;
+			if (outcome === 'loss') losses += 1;
+			if (outcome === 'draw') draws += 1;
+
+			winsNode.textContent = String(wins);
+			lossesNode.textContent = String(losses);
+			drawsNode.textContent = String(draws);
+			machineSymbolNode.textContent = moves[machineChoice].emoji;
+			machineSymbolNode.classList.remove('is-rolling');
+			machineLabelNode.textContent = moves[machineChoice].label;
+			gameStatusNode.textContent = outcomeLabels[outcome];
+			gameStatusNode.dataset.outcome = outcome;
+			replayButton.disabled = false;
+			setChoiceButtonsDisabled(false);
+
+			history.unshift({
+				player: playerChoice,
+				machine: machineChoice,
+				outcome,
+			});
+			renderHistory();
+		}, 2000);
+	}
+
+	buttons.forEach((button) => {
+		button.addEventListener('click', () => {
+			const choice = button.dataset.choice;
+			if (choice === 'piedra' || choice === 'papel' || choice === 'tijera') play(choice);
+		});
+	});
+
+	replayButton.addEventListener('click', resetRound);
+
+	resetButton?.addEventListener('click', () => {
+		resetRound();
+		wins = 0;
+		losses = 0;
+		draws = 0;
+		winsNode.textContent = '0';
+		lossesNode.textContent = '0';
+		drawsNode.textContent = '0';
+		history.length = 0;
+		renderHistory();
+	});
+</script>
+
+<style>
+	main {
+		padding-top: 54px;
+	}
+
+	.projects-intro {
+		max-width: 1220px;
+		margin: 0 auto 40px;
+	}
+
+	.eyebrow,
+	.project-number {
+		color: var(--cyan);
+		font-family: var(--font-mono);
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.22em;
+		text-transform: uppercase;
+	}
+
+	.eyebrow {
+		margin-bottom: 12px;
+	}
+
+	h1 {
+		font-size: clamp(40px, 5vw, 68px);
+		letter-spacing: -0.06em;
+		line-height: 1.02;
+	}
+
+	.intro-text {
+		max-width: 680px;
+		margin: 16px 0 0;
+		color: var(--text-muted);
+		font-size: 17px;
+	}
+
+	.game-card {
+		max-width: 832px;
+		margin: 0 auto;
+		padding: clamp(24px, 5vw, 48px);
+		border: 1px solid var(--border);
+		border-radius: 20px;
+		background:
+			radial-gradient(ellipse at 50% 0, rgba(56, 200, 214, 0.08), transparent 55%),
+			rgba(255, 255, 255, 0.025);
+		box-shadow: 0 24px 80px rgba(0, 0, 0, 0.18);
+		text-align: center;
+	}
+
+	.game-heading {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 20px;
+		text-align: left;
+	}
+
+	.project-number {
+		margin: 0 0 6px;
+		font-size: 9px;
+		letter-spacing: 0.2em;
+	}
+
+	.game-heading h2 {
+		margin: 0;
+		font-size: clamp(23px, 3vw, 30px);
+		letter-spacing: -0.04em;
+	}
+
+	.opponent-badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		padding: 7px 12px;
+		color: var(--text-muted);
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		font-family: var(--font-mono);
+		font-size: 9px;
+		letter-spacing: 0.13em;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	.opponent-badge span {
+		color: var(--cyan);
+	}
+
+	.scoreboard {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		margin: 28px 0 18px;
+		border: 1px solid var(--border);
+		border-radius: 12px;
+		background: rgba(0, 0, 0, 0.16);
+	}
+
+	.score {
+		display: grid;
+		justify-items: center;
+		gap: 2px;
+		padding: 12px 8px;
+		color: var(--text-muted);
+		border-right: 1px solid var(--border);
+		font-family: var(--font-mono);
+		font-size: 9px;
+		letter-spacing: 0.13em;
+		text-transform: uppercase;
+	}
+
+	.score:last-child {
+		border-right: 0;
+	}
+
+	.score strong {
+		color: var(--text);
+		font-family: var(--font-atkinson), Arial, sans-serif;
+		font-size: 25px;
+		line-height: 1.2;
+	}
+
+	.score span::before {
+		display: inline-block;
+		width: 6px;
+		height: 6px;
+		margin-right: 6px;
+		border-radius: 50%;
+		background: var(--cyan);
+		content: '';
+	}
+
+	.score-loss span::before {
+		background: #e27f8c;
+	}
+
+	.score-draw span::before {
+		background: #e0bd72;
+	}
+
+	.duel {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr);
+		align-items: center;
+		gap: 12px;
+	}
+
+	.player-card {
+		display: grid;
+		min-height: 168px;
+		align-content: center;
+		justify-items: center;
+		gap: 6px;
+		border: 1px solid var(--border);
+		border-radius: 12px;
+		background: rgba(0, 0, 0, 0.13);
+	}
+
+	.player-card p {
+		margin: 0;
+		color: var(--text-muted);
+		font-family: var(--font-mono);
+		font-size: 9px;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+	}
+
+	.player-card strong {
+		display: grid;
+		min-height: 62px;
+		place-items: center;
+		color: var(--text);
+		font-size: 42px;
+		line-height: 1;
+	}
+
+	.player-card strong.is-rolling {
+		color: var(--cyan-light);
+		animation: roll 220ms ease-in-out infinite alternate;
+	}
+
+	.versus {
+		color: var(--muted);
+		font-family: var(--font-mono);
+		font-size: 10px;
+		letter-spacing: 0.15em;
+	}
+
+	.choices {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 12px;
+	}
+
+	.choice {
+		display: flex;
+		min-height: 64px;
+		align-items: center;
+		justify-content: center;
+		gap: 12px;
+		color: var(--text-muted);
+		border: 1px solid var(--border);
+		border-radius: 12px;
+		background: rgba(255, 255, 255, 0.025);
+		font: inherit;
+		font-family: var(--font-mono);
+		font-size: 10px;
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		cursor: pointer;
+		transition: color 160ms ease, border-color 160ms ease, background 160ms ease, transform 160ms ease;
+		text-transform: uppercase;
+	}
+
+	.choice:hover,
+	.choice[aria-pressed='true'] {
+		transform: translateY(-2px);
+		color: var(--text);
+		border-color: rgba(56, 200, 214, 0.58);
+		background: rgba(56, 200, 214, 0.09);
+	}
+
+	.choice:disabled {
+		cursor: wait;
+		opacity: 0.58;
+	}
+
+	.choice:focus-visible,
+	.reset-button:focus-visible,
+	.replay-button:focus-visible {
+		outline: 2px solid var(--cyan);
+		outline-offset: 3px;
+	}
+
+	.choice-icon {
+		font-family: var(--font-atkinson), Arial, sans-serif;
+		font-size: 20px;
+		line-height: 1;
+	}
+
+	.game-status {
+		display: grid;
+		min-height: 58px;
+		place-items: center;
+		margin: 4px 0 8px;
+		color: var(--text-muted);
+		font-size: 14px;
+		text-align: center;
+	}
+
+	.game-status[data-outcome='win'] {
+		color: var(--cyan-light);
+	}
+
+	.game-status[data-outcome='loss'] {
+		color: #e99ba5;
+	}
+
+	.game-status[data-outcome='draw'] {
+		color: #e0bd72;
+	}
+
+	.game-actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 12px;
+		margin-top: 18px;
+	}
+
+	.replay-button,
+	.reset-button {
+		display: inline-flex;
+		min-height: 40px;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		padding: 8px 14px;
+		border: 1px solid var(--border);
+		border-radius: 9px;
+		background: transparent;
+		font-family: var(--font-mono);
+		font-size: 9px;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+	}
+
+	.replay-button {
+		color: var(--text-muted);
+		cursor: pointer;
+	}
+
+	.replay-button:not(:disabled):hover {
+		color: var(--cyan-light);
+		border-color: rgba(56, 200, 214, 0.45);
+		background: rgba(56, 200, 214, 0.06);
+	}
+
+	.replay-button:disabled {
+		cursor: not-allowed;
+		opacity: 0.45;
+	}
+
+	.reset-button {
+		color: var(--muted);
+		cursor: pointer;
+	}
+
+	.reset-button:hover {
+		color: var(--text);
+		border-color: var(--text-muted);
+	}
+
+	.history-section {
+		margin-top: 28px;
+		padding-top: 20px;
+		border-top: 1px solid var(--border);
+		text-align: left;
+	}
+
+	.history-title {
+		margin: 0 0 12px;
+		color: var(--text-muted);
+		font-family: var(--font-mono);
+		font-size: 9px;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+	}
+
+	.history-list {
+		display: flex;
+		gap: 10px;
+		margin: 0;
+		padding: 0;
+		overflow-x: auto;
+		list-style: none;
+		scroll-snap-type: x mandatory;
+		scrollbar-color: var(--muted) transparent;
+		scrollbar-width: thin;
+	}
+
+	:global(.history-item) {
+		display: flex;
+		flex: 0 0 170px;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 4px;
+		padding: 12px;
+		border: 1px solid var(--border);
+		border-radius: 9px;
+		background: rgba(255, 255, 255, 0.02);
+		scroll-snap-align: start;
+	}
+
+	:global(.history-matchup) {
+		color: var(--text);
+		font-size: 16px;
+	}
+
+	:global(.history-outcome) {
+		font-size: 11px;
+		font-weight: 700;
+	}
+
+	:global(.outcome-win) {
+		color: var(--cyan-light);
+	}
+
+	:global(.outcome-loss) {
+		color: #e99ba5;
+	}
+
+	:global(.outcome-draw) {
+		color: #e0bd72;
+	}
+
+	@keyframes roll {
+		from {
+			transform: rotate(-12deg) scale(0.9);
+		}
+		to {
+			transform: rotate(12deg) scale(1.12);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.player-card strong.is-rolling {
+			animation: none;
+		}
+	}
+
+	@media (max-width: 600px) {
+		main {
+			padding-top: 42px;
+		}
+
+		.projects-intro {
+			margin-bottom: 28px;
+		}
+
+		.intro-text {
+			font-size: 15px;
+		}
+
+		.game-heading {
+			align-items: start;
+		}
+
+		.opponent-badge {
+			padding: 6px 8px;
+			font-size: 7px;
+			letter-spacing: 0.05em;
+		}
+
+		.player-card {
+			min-height: 140px;
+		}
+
+		.choices {
+			gap: 8px;
+		}
+
+		.choice {
+			min-height: 60px;
+			gap: 6px;
+			font-size: 8px;
+		}
+
+		.choice-icon {
+			font-size: 17px;
+		}
+
+		:global(.history-item) {
+			flex-basis: 150px;
+		}
+	}
+
+	@media (max-width: 380px) {
+		.opponent-badge {
+			font-size: 0;
+		}
+
+		.opponent-badge span {
+			font-size: 14px;
+		}
+
+		.game-card {
+			padding: 22px 16px;
+		}
+	}
+</style>

@@ -1,59 +1,648 @@
 ---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const posts = (await getCollection('blog'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 3);
+
+const experience = [
+	{
+		years: '2023 — hoy',
+		role: 'Lead Data Scientist',
+		area: 'Consultoría de producto',
+		description:
+			'Equipos de analítica para producto y operaciones: modelos en producción, métricas que se usan y equipos que aprenden a leerlas.',
+	},
+	{
+		years: '2020 — 2023',
+		role: 'Data Scientist',
+		area: 'Sector público europeo',
+		description:
+			'Indicadores, series temporales y visualización de políticas públicas. Aprendí que un dato sin contexto es solo ruido con fuente.',
+	},
+	{
+		years: '2017 — 2020',
+		role: 'Analista de datos',
+		area: 'Startup de movilidad',
+		description:
+			'Del Excel heroico al primer pipeline serio. Donde descubrí que documentar es la mitad del análisis.',
+	},
+];
+
+const education = [
+	{
+		years: '2017 — 2019',
+		role: 'Máster en ciencia de datos',
+		area: 'Aprendizaje automático',
+		description:
+			'Especialización en modelos supervisados, evaluación y despliegue. Muchos cuadernos de notas y la manía de medir antes de opinar.',
+	},
+	{
+		years: '2013 — 2017',
+		role: 'Grado en Estadística',
+		area: 'Estadística',
+		description:
+			'Inferencia, probabilidad y diseño de experimentos. La base que sigo usando cada día, incluso cuando el modelo es más moderno.',
+	},
+];
+
+const tools = [
+	'Python',
+	'SQL',
+	'Machine Learning',
+	'dbt',
+	'Visualización de datos',
+	'Storytelling',
+	'Series temporales',
+	'Docencia',
+];
+
+const interests = [
+	'Modelos que se explican solos',
+	'Economía europea',
+	'Diseño de información',
+	'Ciencia abierta',
+];
+
+const formatDate = (date: Date) =>
+	new Intl.DateTimeFormat('es-ES', { day: '2-digit', month: 'short', year: 'numeric' })
+		.format(date)
+		.replace('.', '');
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="es">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 	</head>
 	<body>
 		<Header />
 		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to
-				build a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your{' '}
-				<code>astro.config.mjs</code> file. You can customize your setup with{' '}
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like
-				Tailwind, React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>
-					Edit this page in <code>src/pages/index.astro</code>
-				</li>
-				<li>
-					Edit the site header items in <code>src/components/Header.astro</code>
-				</li>
-				<li>
-					Add your name to the footer in <code>src/components/Footer.astro</code>
-				</li>
-				<li>
-					Check out the included blog posts in <code>src/content/blog/</code>
-				</li>
-				<li>
-					Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code>
-				</li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to{' '}
-				<a href="https://docs.astro.build/">read the docs</a> or{' '}
-				<a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out{' '}
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a> by{' '}
-				<a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
+			<section class="hero" aria-labelledby="intro-title">
+				<div class="hero-content">
+					<div class="intro-grid">
+						<div class="intro-copy">
+							<p class="eyebrow">Científico de datos <span>·</span> divulgación</p>
+							<h1 id="intro-title">Hola, soy <span>Xedu</span></h1>
+							<p class="location">Valencia <span>·</span> España</p>
+						</div>
+						<div class="portrait-column">
+							<img
+								class="portrait"
+								src="/images/xedu-workspace.png"
+								alt="Escritorio de trabajo con un portátil mostrando una gráfica"
+								width={206}
+								height={206}
+							/>
+							<div class="portrait-links">
+								<a href="mailto:hola@xedu.dev" aria-label="Solicitar el currículum por correo">
+									<svg viewBox="0 0 24 24" aria-hidden="true">
+										<path d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z" />
+										<path d="M14 3.75v4h4M9 12h6M9 15.5h6" />
+									</svg>
+									<span class="sr-only">Solicitar CV</span>
+								</a>
+								<a href="https://www.linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+									<svg viewBox="0 0 24 24" aria-hidden="true">
+										<path d="M5 9v10M5 5.2v.1M10 19v-5.3c0-2.6 4.8-3 4.8 0V19M10 9v10" />
+										<circle cx="5" cy="5" r="1" />
+									</svg>
+									<span class="sr-only">LinkedIn</span>
+								</a>
+							</div>
+						</div>
+					</div>
+					<p class="intro-description">
+						Convierto datos complejos en decisiones que se entienden y en historias que apetece leer.
+						Este es mi cuaderno abierto: <strong>proyectos, experimentos y artículos</strong> sobre datos,
+						tecnología y Europa.
+					</p>
+				</div>
+			</section>
+
+			<div class="content-sections">
+				<div class="journey-grid">
+					<section class="content-section" id="experience">
+						<p class="section-kicker">01 — Experiencia</p>
+						<h2>Una trayectoria con curvas.</h2>
+						<ol class="timeline">
+							{experience.map((item) => (
+								<li>
+									<p class="timeline-date">{item.years}</p>
+									<div>
+										<h3>{item.role} <span>· {item.area}</span></h3>
+										<p>{item.description}</p>
+									</div>
+								</li>
+							))}
+						</ol>
+					</section>
+
+					<section class="content-section" id="education">
+						<p class="section-kicker">02 — Vida académica</p>
+						<h2>Dónde me formé.</h2>
+						<ol class="timeline">
+							{education.map((item) => (
+								<li>
+									<p class="timeline-date">{item.years}</p>
+									<div>
+										<h3>{item.role} <span>· {item.area}</span></h3>
+										<p>{item.description}</p>
+									</div>
+								</li>
+							))}
+						</ol>
+					</section>
+				</div>
+
+				<section class="content-section writing-section" id="writing">
+					<div class="section-heading">
+						<div>
+							<p class="section-kicker">03 — Escritos recientes</p>
+							<h2>Lo último que he publicado.</h2>
+						</div>
+						<a class="all-posts" href="/blog">
+							Ver todos los artículos <span aria-hidden="true">↗</span>
+						</a>
+					</div>
+					<div class="post-grid">
+						{posts.map((post) => (
+							<a class="post-card" href={`/blog/${post.id}/`}>
+								<div class="post-image">
+									{post.data.heroImage ? (
+										<Image src={post.data.heroImage} alt={post.data.title} width={640} height={390} />
+									) : (
+										<div class="image-placeholder" aria-hidden="true">X.</div>
+									)}
+								</div>
+								<div class="post-card-content">
+									<span class="post-category">Datos</span>
+									<p class="post-date">{formatDate(post.data.pubDate)}</p>
+									<h3>{post.data.title}</h3>
+									<p class="post-description">{post.data.description}</p>
+								</div>
+							</a>
+						))}
+					</div>
+				</section>
+
+				<section class="about-grid" aria-label="Herramientas e intereses">
+					<div class="about-panel">
+						<p class="section-kicker">Herramientas y oficio</p>
+						<ul class="tag-list">
+							{tools.map((tool) => <li>{tool}</li>)}
+						</ul>
+					</div>
+					<div class="about-panel">
+						<p class="section-kicker">Ahora mismo me interesa</p>
+						<ul class="interest-list">
+							{interests.map((interest) => <li>{interest}</li>)}
+						</ul>
+					</div>
+				</section>
+			</div>
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<style>
+	main {
+		width: min(100% - 48px, 1220px);
+		max-width: 1220px;
+		padding: 0;
+	}
+
+	.hero {
+		min-height: calc(100svh - 76px);
+		display: flex;
+		align-items: center;
+		padding: 64px 0 96px;
+	}
+
+	.hero-content {
+		width: 100%;
+	}
+
+	.intro-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 320px;
+		align-items: center;
+		gap: 80px;
+	}
+
+	.eyebrow,
+	.location,
+	.section-kicker,
+	.timeline-date,
+	.post-date {
+		font-family: var(--font-mono);
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.27em;
+		text-transform: uppercase;
+	}
+
+	.eyebrow {
+		margin: 0 0 14px;
+		color: var(--cyan);
+	}
+
+	.eyebrow span,
+	.location span {
+		color: var(--muted);
+	}
+
+	h1 {
+		margin: 0;
+		font-size: clamp(68px, 8vw, 112px);
+		font-weight: 700;
+		letter-spacing: -0.075em;
+		line-height: 0.9;
+	}
+
+	h1 span {
+		display: block;
+		color: var(--cyan-light);
+		font-size: 1.26em;
+	}
+
+	.location {
+		margin: 22px 0 0;
+		color: var(--muted);
+		font-size: 10px;
+	}
+
+	.portrait-column {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 22px;
+	}
+
+	:global(img.portrait) {
+		width: 206px;
+		height: 206px;
+		object-fit: cover;
+		border: 1px solid rgba(255, 255, 255, 0.12);
+		border-radius: 50%;
+		box-shadow: 0 0 0 1px rgba(48, 202, 220, 0.12);
+	}
+
+	.portrait-links {
+		display: flex;
+		gap: 12px;
+	}
+
+	.portrait-links a {
+		display: grid;
+		width: 44px;
+		height: 44px;
+		place-items: center;
+		color: var(--muted);
+		border: 1px solid var(--border);
+		border-radius: 50%;
+		transition: color 160ms ease, border-color 160ms ease, transform 160ms ease;
+	}
+
+	.portrait-links a:hover {
+		color: var(--cyan-light);
+		border-color: var(--cyan);
+		transform: translateY(-2px);
+	}
+
+	.portrait-links svg {
+		width: 18px;
+		height: 18px;
+		fill: none;
+		stroke: currentColor;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-width: 1.5;
+	}
+
+	.intro-description {
+		max-width: 650px;
+		margin: 38px 0 0;
+		color: var(--text-muted);
+		font-size: 19px;
+		line-height: 1.55;
+	}
+
+	.intro-description strong {
+		color: var(--text);
+		font-weight: 700;
+	}
+
+	.content-sections {
+		padding: 50px 0 100px;
+	}
+
+	.journey-grid {
+		display: grid;
+		grid-template-columns: 1.12fr 0.88fr;
+		gap: 80px;
+		padding-bottom: 90px;
+	}
+
+	.content-section h2 {
+		margin: 0;
+		font-size: clamp(28px, 3vw, 38px);
+		letter-spacing: -0.045em;
+	}
+
+	.section-kicker {
+		margin: 0 0 16px;
+		color: var(--cyan);
+		letter-spacing: 0.18em;
+	}
+
+	.timeline {
+		display: grid;
+		gap: 28px;
+		margin: 36px 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.timeline li {
+		display: grid;
+		grid-template-columns: 120px minmax(0, 1fr);
+		gap: 20px;
+		padding-top: 20px;
+		border-top: 1px solid var(--border);
+	}
+
+	.timeline-date {
+		margin: 4px 0 0;
+		color: var(--muted);
+		font-size: 10px;
+		letter-spacing: 0.08em;
+	}
+
+	.timeline h3,
+	.post-card h3 {
+		margin: 0;
+		font-size: 17px;
+		letter-spacing: -0.02em;
+	}
+
+	.timeline h3 span {
+		color: var(--text-muted);
+		font-weight: 400;
+	}
+
+	.timeline li div > p {
+		margin: 8px 0 0;
+		color: var(--text-muted);
+		font-size: 14px;
+		line-height: 1.65;
+	}
+
+	.writing-section {
+		padding: 50px 0 76px;
+		border-top: 1px solid var(--border);
+	}
+
+	.section-heading {
+		display: flex;
+		align-items: end;
+		justify-content: space-between;
+		gap: 24px;
+		margin-bottom: 30px;
+	}
+
+	.all-posts {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		padding-bottom: 5px;
+		color: var(--cyan-light);
+		font-size: 13px;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	.all-posts:hover {
+		color: var(--text);
+	}
+
+	.post-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 22px;
+	}
+
+	.post-card {
+		overflow: hidden;
+		color: inherit;
+		border: 1px solid var(--border);
+		border-radius: 12px;
+		background: rgba(255, 255, 255, 0.025);
+		text-decoration: none;
+		transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+	}
+
+	.post-card:hover {
+		transform: translateY(-4px);
+		border-color: rgba(84, 210, 222, 0.42);
+		background: rgba(255, 255, 255, 0.045);
+	}
+
+	.post-image {
+		height: 190px;
+		overflow: hidden;
+		background: linear-gradient(135deg, #123441, #211d3a 75%);
+	}
+
+	.post-image :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: 0;
+		transition: transform 240ms ease;
+	}
+
+	.post-card:hover .post-image :global(img) {
+		transform: scale(1.035);
+	}
+
+	.image-placeholder {
+		display: grid;
+		height: 100%;
+		place-items: center;
+		color: rgba(132, 226, 232, 0.75);
+		font-size: 56px;
+		font-weight: 700;
+	}
+
+	.post-card-content {
+		padding: 20px;
+	}
+
+	.post-category {
+		color: var(--cyan-light);
+		font-size: 11px;
+		font-weight: 600;
+	}
+
+	.post-date {
+		margin: 12px 0 8px;
+		color: var(--muted);
+		font-size: 10px;
+		letter-spacing: 0.1em;
+	}
+
+	.post-card h3 {
+		font-size: 19px;
+		line-height: 1.3;
+	}
+
+	.post-description {
+		margin: 9px 0 0;
+		color: var(--text-muted);
+		font-size: 13px;
+		line-height: 1.6;
+	}
+
+	.about-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 80px;
+		padding: 38px 0;
+		border-top: 1px solid var(--border);
+		border-bottom: 1px solid var(--border);
+	}
+
+	.tag-list,
+	.interest-list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.tag-list li {
+		padding: 8px 12px;
+		color: var(--text-muted);
+		border: 1px solid var(--border);
+		border-radius: 99px;
+		font-size: 12px;
+	}
+
+	.interest-list {
+		display: grid;
+		gap: 10px;
+	}
+
+	.interest-list li {
+		color: var(--text-muted);
+		font-size: 14px;
+	}
+
+	.interest-list li::before {
+		margin-right: 10px;
+		color: var(--cyan);
+		content: '↗';
+	}
+
+	@media (max-width: 760px) {
+		main {
+			width: min(100% - 40px, 600px);
+		}
+
+		.hero {
+			min-height: auto;
+			padding: 96px 0 100px;
+		}
+
+		.intro-grid {
+			grid-template-columns: 1fr 130px;
+			gap: 20px;
+		}
+
+		:global(img.portrait) {
+			width: 124px;
+			height: 124px;
+		}
+
+		h1 {
+			font-size: clamp(48px, 12vw, 76px);
+		}
+
+		.eyebrow {
+			font-size: 9px;
+			letter-spacing: 0.16em;
+		}
+
+		.location {
+			font-size: 9px;
+			letter-spacing: 0.15em;
+		}
+
+		.intro-description {
+			margin-top: 30px;
+			font-size: 16px;
+		}
+
+		.journey-grid,
+		.about-grid {
+			grid-template-columns: 1fr;
+			gap: 58px;
+		}
+
+		.journey-grid {
+			padding-bottom: 70px;
+		}
+
+		.post-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.post-image {
+			height: 220px;
+		}
+
+		.timeline li {
+			grid-template-columns: 100px minmax(0, 1fr);
+			gap: 12px;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.intro-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.portrait-column {
+			grid-row: 1;
+			flex-direction: row;
+			justify-content: space-between;
+		}
+
+		:global(img.portrait) {
+			width: 82px;
+			height: 82px;
+		}
+
+		.hero {
+			padding-top: 68px;
+		}
+
+		h1 {
+			font-size: 60px;
+		}
+
+		.section-heading {
+			align-items: start;
+			flex-direction: column;
+		}
+	}
+</style>
