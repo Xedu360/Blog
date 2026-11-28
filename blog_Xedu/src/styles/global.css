@@ -169,3 +169,7 @@ input {
 		padding: 36px 0 70px;
 	}
 }
+
+#nl-badge-frame {
+	display: none !important;
+}
