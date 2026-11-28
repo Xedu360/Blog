@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import cvUrl from '../assets/Eduardo Gómez Fernández CV.pdf?url';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { SITE_DESCRIPTION, SITE_DESCRIPTION_EN, SITE_TITLE, SITE_TITLE_EN } from '../consts';
 
 const posts = (await getCollection('blog'))
 	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
@@ -13,103 +13,136 @@ const posts = (await getCollection('blog'))
 const experience = [
 	{
 		years: '2026 — Presente',
+		yearsEn: '2026 — Present',
 		organization: 'Conselleria de Sanidad de Valencia',
+		organizationEn: 'Valencian Ministry of Health',
 		organizationUrl: 'https://www.san.gva.es/es/web/sanidad',
 		title: 'Científico de datos',
+		titleEn: 'Data Scientist',
 		logo: '/images/organizations/conselleria-sanidad.png',
 		description:
 			'Trabajar en definir la estrategia para organizar las bases de datos de los hospitales, la gobernanza del dato, coordinar los diferentes equipos y controlar la calidad del dato.',
+		descriptionEn:
+			'Help define the strategy for organizing hospital databases, data governance, coordinating teams, and ensuring data quality.',
 	},
 	{
 		years: '2025 — 2026',
+		yearsEn: '2025 — 2026',
 		organization: 'Solver Intelligent Analytics',
+		organizationEn: 'Solver Intelligent Analytics',
 		organizationUrl: 'https://iasolver.es',
 		title: 'Project Manager Junior',
+		titleEn: 'Junior Project Manager',
 		logo: '/images/organizations/solver.png',
 		description:
 			'Gestor de proyectos en empresa de inteligencia artificial. Planificación, gestión operativa, toma de decisiones y seguimiento con clientes en proyectos enfocados en ML y LLMs.',
+		descriptionEn:
+			'Project manager at an artificial intelligence company, handling planning, operations, decision-making, and client follow-up on projects focused on ML and LLMs.',
 	},
 	{
 		years: '2023 — 2024',
+		yearsEn: '2023 — 2024',
 		organization: 'Honeygreen',
+		organizationEn: 'Honeygreen',
 		organizationUrl: 'https://honeygreen.com/es/',
 		title: 'Analista de datos',
+		titleEn: 'Data Analyst',
 		logo: '/images/organizations/honeygreen.png',
 		description:
 			'Análisis y visualización de datos en empresa de compraventa internacional. Desarrollo de dashboards en Power BI conectados a Business Central para monitorizar KPIs en tiempo real.',
+		descriptionEn:
+			'Analyzed and visualized data for an international trading company. Built Power BI dashboards connected to Business Central to monitor KPIs in real time.',
 	},
 	{
 		years: '2022 — 2023',
+		yearsEn: '2022 — 2023',
 		organization: 'Bosonit',
+		organizationEn: 'Bosonit',
 		organizationUrl: 'https://www.linkedin.com/company/bosonit/posts/?feedView=all',
 		title: 'Desarrollador en procesamiento de datos en streaming',
+		titleEn: 'Streaming Data Processing Developer',
 		logo: '/images/organizations/bosonit.png',
 		description:
 			'Trabajando en el desarrollo de una aplicación en Scala orientada al procesamiento de datos en tiempo real, con conexión remota para el despliegue, pruebas y monitorización de flujos de datos.',
+		descriptionEn:
+			'Developed a Scala application for real-time data processing, using remote connections for deployment, testing, and monitoring data flows.',
 	},
 ];
 
 const education = [
 	{
 		years: '2024 - 2025',
+		yearsEn: '2024 - 2025',
 		organization: 'Hochschule Ansbach, Alemania',
+		organizationEn: 'Hochschule Ansbach, Germany',
 		organizationUrl: 'https://www.hs-ansbach.de/startseite/',
 		title: "Master's degree in International Product and Service Management (IPM)",
+		titleEn: "Master's degree in International Product and Service Management (IPM)",
 		titleUrl: 'https://www.hs-ansbach.de/master/internationales-produkt-und-servicemanagement',
 		logo: '/images/organizations/ansbach.png',
 	},
 	{
 		years: '2023 - 2025',
+		yearsEn: '2023 - 2025',
 		organization: 'UPV',
+		organizationEn: 'UPV',
 		organizationUrl: 'https://www.upv.es',
 		title: 'Máster Universitario en Gestión de Empresas, Productos y Servicios (MUGEPS)',
+		titleEn: "Master's Degree in Business, Products and Services Management (MUGEPS)",
 		titleUrl: 'https://www.upv.es/estudios/master/mugeps/',
 		logo: '/images/organizations/upv.png',
 	},
 	{
 		years: '2019 - 2023',
+		yearsEn: '2019 - 2023',
 		organization: 'UPV',
+		organizationEn: 'UPV',
 		organizationUrl: 'https://www.upv.es',
 		title: 'Grado universitario en Ciencia de datos',
+		titleEn: "Bachelor's Degree in Data Science",
 		titleUrl: 'https://www.upv.es/titulaciones/GCD/',
 		logo: '/images/organizations/upv.png',
 	},
 	{
 		years: '2017 - 2019',
+		yearsEn: '2017 - 2019',
 		organization: 'Instituto Mas Camarena',
+		organizationEn: 'Mas Camarena School',
 		organizationUrl: 'https://share.google/cPnJumCcpZA9VQyEV',
 		title: 'Bachillerato',
+		titleEn: 'High School Diploma',
 		logo: '/images/organizations/mas-camarena.png',
 	},
 ];
 
 const tools = [
-	'Python',
-	'Business Central',
-	'Power BI',
-	'DAX',
-	'SQL Developer',
-	'RStudio',
-	'MATLAB',
-	'Scala',
-	'Statgraphics',
-	'IntelliJ IDEA',
-	'Office 365',
-	'Machine Learning',
-	'LLM',
-	'Gestión de proyectos',
+	{ name: 'Python', category: 'development', icon: '</>' },
+	{ name: 'Business Central', category: 'business', icon: '▦' },
+	{ name: 'Power BI', category: 'data', icon: '▥' },
+	{ name: 'DAX', category: 'data', icon: '▥' },
+	{ name: 'SQL Developer', category: 'data', icon: '▥' },
+	{ name: 'RStudio', category: 'data', icon: '▥' },
+	{ name: 'MATLAB', category: 'data', icon: '▥' },
+	{ name: 'Scala', category: 'development', icon: '</>' },
+	{ name: 'Statgraphics', category: 'data', icon: '▥' },
+	{ name: 'IntelliJ IDEA', category: 'development', icon: '</>' },
+	{ name: 'Office 365', category: 'business', icon: '▦' },
+	{ name: 'Machine Learning', category: 'ai', icon: '✦' },
+	{ name: 'LLM', category: 'ai', icon: '✦' },
+	{ name: 'Gestión de proyectos', category: 'business', icon: '▦' },
 ];
 
-const formatDate = (date: Date) =>
-	new Intl.DateTimeFormat('es-ES', { day: '2-digit', month: 'short', year: 'numeric' })
-		.format(date)
-		.replace('.', '');
 ---
 
 <!doctype html>
 <html lang="es">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<BaseHead
+			title={SITE_TITLE}
+			titleEn={SITE_TITLE_EN}
+			description={SITE_DESCRIPTION}
+			descriptionEn={SITE_DESCRIPTION_EN}
+		/>
 	</head>
 	<body>
 		<Header />
@@ -118,12 +151,69 @@ const formatDate = (date: Date) =>
 				<div class="hero-content">
 					<div class="intro-grid">
 						<div class="intro-copy">
-							<p class="eyebrow">Científico de datos <span>-</span> Project Manager</p>
-							<h1 id="intro-title">Hola, soy <span>Xedu</span></h1>
-							<p class="location">Valencia <span>·</span> España</p>
-							<p class="intro-description">
-								Científico de datos con formación en gestión con ganas de llevar proyectos grandes con el objetivo de poder optimizar grandes organizaciones.
+							<p class="eyebrow">
+								<span data-i18n-es="Científico de datos" data-i18n-en="Data Scientist">Científico de datos</span>
+								{' '}
+								<span aria-hidden="true">-</span>
+								{' '}
+								<span>Project Manager</span>
 							</p>
+							<h1 id="intro-title">
+								<span data-i18n-es="Hola, soy" data-i18n-en="Hi, I'm">Hola, soy</span>
+								{' '}
+								<span>Xedu</span>
+							</h1>
+							<p class="location">
+								<span data-i18n-es="Valencia" data-i18n-en="Valencia">Valencia</span>
+								{' '}
+								<span aria-hidden="true">·</span>
+								{' '}
+								<span data-i18n-es="España" data-i18n-en="Spain">España</span>
+							</p>
+							<p class="intro-description">
+								<span
+									data-i18n-es="Científico de datos con formación en gestión con ganas de llevar proyectos grandes con el objetivo de poder optimizar grandes organizaciones."
+									data-i18n-en="Data Scientist with a background in management, eager to lead large-scale projects and help organizations work more efficiently."
+								>Científico de datos con formación en gestión con ganas de llevar proyectos grandes con el objetivo de poder optimizar grandes organizaciones.</span>
+							</p>
+							<div class="intro-followups">
+								<p>
+									<a class="intro-project-link" href="/proyectos">
+										<span
+											data-i18n-es="También hago algún proyecto"
+											data-i18n-en="I also make projects that are"
+										>También hago algún proyecto</span>
+										{' '}
+										<span class="rotating-project-word" data-rotating-project-word aria-hidden="true"
+											>guapo</span
+										>
+										<span
+											class="sr-only"
+											data-i18n-es="Ver proyectos"
+											data-i18n-en="View projects"
+										>Ver proyectos</span>
+									</a>
+								</p>
+								<p>
+									<a class="intro-blog-link" href="/blog">
+										<span
+											data-i18n-es="De vez en cuando escribo de"
+											data-i18n-en="From time to time, I write about"
+										>De vez en cuando escribo de</span>
+										{' '}
+										<span
+											class="rotating-blog-topic"
+											data-rotating-blog-topic
+											aria-hidden="true"
+										>la UE</span>
+										<span
+											class="sr-only"
+											data-i18n-es="Blog personal"
+											data-i18n-en="Personal blog"
+										>Blog personal</span>
+									</a>
+								</p>
+							</div>
 						</div>
 						<div class="portrait-column">
 							<div class="portrait-frame">
@@ -133,6 +223,8 @@ const formatDate = (date: Date) =>
 									alt="Retrato de Eduardo Gómez Fernández"
 									width={280}
 									height={280}
+									data-i18n-alt-es="Retrato de Eduardo Gómez Fernández"
+									data-i18n-alt-en="Portrait of Eduardo Gómez Fernández"
 								/>
 							</div>
 							<div class="portrait-links">
@@ -142,6 +234,8 @@ const formatDate = (date: Date) =>
 									target="_blank"
 									rel="noreferrer"
 									aria-label="Abrir el currículum en PDF"
+									data-i18n-aria-label-es="Abrir el currículum en PDF"
+									data-i18n-aria-label-en="Open CV as a PDF"
 								>
 									<svg viewBox="0 0 24 24" aria-hidden="true">
 										<path d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z" />
@@ -161,7 +255,11 @@ const formatDate = (date: Date) =>
 									<span class="sr-only">LinkedIn</span>
 								</a>
 								<details class="email-reveal">
-									<summary aria-label="Mostrar correo electrónico">
+									<summary
+										aria-label="Mostrar correo electrónico"
+										data-i18n-aria-label-es="Mostrar correo electrónico"
+										data-i18n-aria-label-en="Show email address"
+									>
 										<svg viewBox="0 0 24 24" aria-hidden="true">
 											<path d="M4.25 17.75V6.25" stroke="#4285f4" />
 											<path d="m4.25 6.25 7.75 6" stroke="#ea4335" />
@@ -180,22 +278,30 @@ const formatDate = (date: Date) =>
 			<div class="content-sections">
 				<div class="journey-grid">
 					<section class="content-section" id="experience" aria-labelledby="experience-title">
-						<p class="section-kicker" id="experience-title">01 — Experiencia laboral</p>
+						<p class="section-kicker" id="experience-title" data-i18n-es="01 — Experiencia laboral" data-i18n-en="01 — Work Experience">
+							01 — Experiencia laboral
+						</p>
 						<ol class="timeline">
 							{experience.map((item) => (
 								<li>
 									<div class="timeline-logo">
 										<img src={item.logo} alt="" width="160" height="90" loading="lazy" />
 									</div>
-									<p class="timeline-date">{item.years}</p>
+									<p class="timeline-date" data-i18n-es={item.years} data-i18n-en={item.yearsEn}>
+										{item.years}
+									</p>
 									<div class="timeline-copy">
 										<h3>
-											<a href={item.organizationUrl} target="_blank" rel="noreferrer">
+											<a href={item.organizationUrl} target="_blank" rel="noreferrer" data-i18n-es={item.organization} data-i18n-en={item.organizationEn}>
 												{item.organization}
 											</a>
 										</h3>
-										<p class="timeline-title">{item.title}</p>
-										<p class="timeline-description">{item.description}</p>
+										<p class="timeline-title" data-i18n-es={item.title} data-i18n-en={item.titleEn}>
+											{item.title}
+										</p>
+										<p class="timeline-description" data-i18n-es={item.description} data-i18n-en={item.descriptionEn}>
+											{item.description}
+										</p>
 									</div>
 								</li>
 							))}
@@ -203,25 +309,31 @@ const formatDate = (date: Date) =>
 					</section>
 
 					<section class="content-section" id="education" aria-labelledby="education-title">
-						<p class="section-kicker" id="education-title">02 — Vida académica</p>
+						<p class="section-kicker" id="education-title" data-i18n-es="02 — Vida académica" data-i18n-en="02 — Education">
+							02 — Vida académica
+						</p>
 						<ol class="timeline">
 							{education.map((item) => (
 								<li>
 									<div class="timeline-logo">
 										<img src={item.logo} alt="" width="160" height="90" loading="lazy" />
 									</div>
-									<p class="timeline-date">{item.years}</p>
+									<p class="timeline-date" data-i18n-es={item.years} data-i18n-en={item.yearsEn}>
+										{item.years}
+									</p>
 									<div class="timeline-copy">
 										<h3>
-											<a href={item.organizationUrl} target="_blank" rel="noreferrer">
+											<a href={item.organizationUrl} target="_blank" rel="noreferrer" data-i18n-es={item.organization} data-i18n-en={item.organizationEn}>
 												{item.organization}
 											</a>
 										</h3>
 										<p class="timeline-title">
 											{item.titleUrl ? (
-												<a href={item.titleUrl} target="_blank" rel="noreferrer">{item.title}</a>
+												<a href={item.titleUrl} target="_blank" rel="noreferrer" data-i18n-es={item.title} data-i18n-en={item.titleEn}>
+													{item.title}
+												</a>
 											) : (
-												item.title
+												<span data-i18n-es={item.title} data-i18n-en={item.titleEn}>{item.title}</span>
 											)}
 										</p>
 									</div>
@@ -231,13 +343,42 @@ const formatDate = (date: Date) =>
 					</section>
 				</div>
 
+				<section
+					class="about-grid"
+					aria-label="Herramientas"
+					data-i18n-aria-label-es="Herramientas"
+					data-i18n-aria-label-en="Tools"
+				>
+					<div class="about-panel">
+						<p class="section-kicker" data-i18n-es="Herramientas" data-i18n-en="Tools">Herramientas</p>
+						<div class="tools-orbit">
+							<ul class="tag-list">
+								{tools.map((tool) => (
+									<li class={`tool-${tool.category}`}>
+										<span class="tool-icon" aria-hidden="true">{tool.icon}</span>
+										<span
+											data-i18n-es={tool.name}
+											data-i18n-en={tool.name === 'Gestión de proyectos' ? 'Project Management' : tool.name}
+										>
+											{tool.name}
+										</span>
+									</li>
+								))}
+							</ul>
+						</div>
+					</div>
+				</section>
+
 				<section class="content-section writing-section" id="writing">
 					<div class="section-heading">
 						<div>
-							<p class="section-kicker">03 — Últimos posts</p>
+							<p class="section-kicker" data-i18n-es="Últimos posts" data-i18n-en="03 — Latest Posts">
+								Últimos posts
+							</p>
 						</div>
 						<a class="all-posts" href="/blog">
-							Ver todos los artículos <span aria-hidden="true">↗</span>
+							<span data-i18n-es="Ver todos los artículos" data-i18n-en="View all posts">Ver todos los artículos</span>
+							<span aria-hidden="true">↗</span>
 						</a>
 					</div>
 					<div class="post-grid">
@@ -245,34 +386,190 @@ const formatDate = (date: Date) =>
 							<a class="post-card" href={`/blog/${post.id}/`}>
 								<div class="post-image">
 									{post.data.heroImage ? (
-										<Image src={post.data.heroImage} alt={post.data.title} width={640} height={390} />
+										<Image
+											src={post.data.heroImage}
+											alt={post.data.title}
+											width={640}
+											height={390}
+											data-i18n-alt-es={post.data.title}
+											data-i18n-alt-en={post.data.titleEn ?? post.data.title}
+										/>
 									) : (
 										<div class="image-placeholder" aria-hidden="true">X.</div>
 									)}
 								</div>
 								<div class="post-card-content">
-									<span class="post-category">Datos</span>
-									<p class="post-date">{formatDate(post.data.pubDate)}</p>
-									<h3>{post.data.title}</h3>
-									<p class="post-description">{post.data.description}</p>
+									<span class="post-category" data-i18n-es="Datos" data-i18n-en="Data">Datos</span>
+									<time class="post-date" datetime={post.data.pubDate.toISOString()} data-i18n-date>
+										{post.data.pubDate.toLocaleDateString('es-ES', {
+											day: '2-digit',
+											month: 'short',
+											year: 'numeric',
+										})}
+									</time>
+									<h3 data-i18n-es={post.data.title} data-i18n-en={post.data.titleEn ?? post.data.title}>
+										{post.data.title}
+									</h3>
+									<p
+										class="post-description"
+										data-i18n-es={post.data.description}
+										data-i18n-en={post.data.descriptionEn ?? post.data.description}
+									>
+										{post.data.description}
+									</p>
 								</div>
 							</a>
 						))}
 					</div>
 				</section>
 
-				<section class="about-grid" aria-label="Herramientas">
-					<div class="about-panel">
-						<p class="section-kicker">Herramientas</p>
-						<ul class="tag-list">
-							{tools.map((tool) => <li>{tool}</li>)}
-						</ul>
-					</div>
-				</section>
 			</div>
 		</main>
 	</body>
 </html>
+
+<script>
+	import { getCurrentLanguage, type Language } from '../i18n';
+
+	type WordCycle = {
+		element: HTMLElement;
+		words: Record<Language, string[]>;
+		index: number;
+		current: string;
+		timer: number | undefined;
+	};
+
+	const projectWord = document.querySelector<HTMLElement>('[data-rotating-project-word]');
+	const blogTopic = document.querySelector<HTMLElement>('[data-rotating-blog-topic]');
+
+	if (!projectWord || !blogTopic) {
+		throw new Error('No se han encontrado todos los textos animados de la portada.');
+	}
+
+	const cycles: WordCycle[] = [
+		{
+			element: projectWord,
+			words: {
+				es: ['guapo', 'gracioso', 'útil', 'sin más', 'para mí'],
+				en: ['cool', 'funny', 'useful', 'just because', 'for myself'],
+			},
+			index: 0,
+			current: '',
+			timer: undefined,
+		},
+		{
+			element: blogTopic,
+			words: {
+				es: ['la UE', 'tecnología', 'noticias'],
+				en: ['the EU', 'technology', 'news'],
+			},
+			index: 0,
+			current: '',
+			timer: undefined,
+		},
+	];
+
+	function schedule(cycle: WordCycle, delay: number, callback: () => void) {
+		cycle.timer = window.setTimeout(callback, delay);
+	}
+
+	function typeNextCharacter(cycle: WordCycle, index: number) {
+		if (index >= cycle.current.length) {
+			schedule(cycle, 2000, () => eraseNextCharacter(cycle));
+			return;
+		}
+
+		cycle.element.textContent = cycle.current.slice(0, index + 1);
+		schedule(cycle, 75, () => typeNextCharacter(cycle, index + 1));
+	}
+
+	function eraseNextCharacter(cycle: WordCycle) {
+		const visibleWord = cycle.element.textContent ?? '';
+		if (visibleWord.length > 0) {
+			cycle.element.textContent = visibleWord.slice(0, -1);
+			schedule(cycle, 60, () => eraseNextCharacter(cycle));
+			return;
+		}
+
+		cycle.index = (cycle.index + 1) % cycle.words[language].length;
+		cycle.current = cycle.words[language][cycle.index];
+		typeNextCharacter(cycle, 0);
+	}
+
+	let language = getCurrentLanguage();
+
+	function restartWordCycles(nextLanguage: Language) {
+		language = nextLanguage;
+		cycles.forEach((cycle) => {
+			if (cycle.timer !== undefined) window.clearTimeout(cycle.timer);
+			cycle.index = 0;
+			cycle.current = cycle.words[language][cycle.index];
+			cycle.element.textContent = cycle.current;
+			schedule(cycle, 2000, () => eraseNextCharacter(cycle));
+		});
+	}
+
+	document.addEventListener('site:languagechange', () => {
+		restartWordCycles(getCurrentLanguage());
+	});
+
+	restartWordCycles(language);
+
+	const toolsOrbit = document.querySelector<HTMLElement>('.tools-orbit');
+	const toolItems = Array.from(
+		toolsOrbit?.querySelectorAll<HTMLLIElement>('.tag-list li') ?? [],
+	);
+
+	if (!toolsOrbit || toolItems.length === 0) {
+		throw new Error('No se han encontrado las herramientas para animar la órbita.');
+	}
+
+	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+	let orbitFrame: number | undefined;
+	let orbitStartTime: number | undefined;
+
+	function positionTools(elapsed = 0) {
+		const { width, height } = toolsOrbit.getBoundingClientRect();
+		const widestItem = Math.max(...toolItems.map((item) => item.offsetWidth));
+		const tallestItem = Math.max(...toolItems.map((item) => item.offsetHeight));
+		const radiusX = Math.max(0, Math.min(width * 0.4, width / 2 - widestItem / 2 - 8));
+		const radiusY = Math.max(0, Math.min(height * 0.32, height / 2 - tallestItem / 2 - 8));
+		const angularSpeed = (2 * Math.PI) / 42000;
+
+		toolItems.forEach((item, index) => {
+			const angle = (index / toolItems.length) * Math.PI * 2 + elapsed * angularSpeed;
+			const x = width / 2 + Math.cos(angle) * radiusX - item.offsetWidth / 2;
+			const y = height / 2 + Math.sin(angle) * radiusY - item.offsetHeight / 2;
+			item.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+		});
+	}
+
+	function animateTools(timestamp: number) {
+		if (orbitStartTime === undefined) orbitStartTime = timestamp;
+		positionTools(timestamp - orbitStartTime);
+		orbitFrame = window.requestAnimationFrame(animateTools);
+	}
+
+	function syncOrbitMotion() {
+		if (orbitFrame !== undefined) window.cancelAnimationFrame(orbitFrame);
+		orbitFrame = undefined;
+		orbitStartTime = undefined;
+
+		if (reducedMotion.matches) {
+			positionTools();
+			return;
+		}
+
+		positionTools();
+		orbitFrame = window.requestAnimationFrame(animateTools);
+	}
+
+	window.addEventListener('resize', () => {
+		positionTools(orbitStartTime === undefined ? 0 : performance.now() - orbitStartTime);
+	});
+	reducedMotion.addEventListener('change', syncOrbitMotion);
+	syncOrbitMotion();
+</script>
 
 <style>
 	main {
@@ -316,7 +613,6 @@ const formatDate = (date: Date) =>
 		color: var(--cyan);
 	}
 
-	.eyebrow span,
 	.location span {
 		color: var(--muted);
 	}
@@ -473,6 +769,52 @@ const formatDate = (date: Date) =>
 	.intro-description strong {
 		color: var(--text);
 		font-weight: 700;
+	}
+
+	.intro-followups {
+		display: grid;
+		gap: 8px;
+		margin-top: 12px;
+		color: var(--text-muted);
+		font-size: 15px;
+		line-height: 1.5;
+	}
+
+	.intro-followups p {
+		margin: 0;
+	}
+
+	.intro-project-link,
+	.intro-blog-link {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.intro-project-link:hover,
+	.intro-blog-link:hover {
+		color: var(--text);
+	}
+
+	.intro-project-link:focus-visible,
+	.intro-blog-link:focus-visible {
+		border-radius: 2px;
+		outline: 2px solid var(--cyan);
+		outline-offset: 3px;
+	}
+
+	.rotating-project-word,
+	.rotating-blog-topic {
+		display: inline-block;
+		color: var(--cyan);
+		font-weight: 600;
+	}
+
+	.rotating-project-word {
+		min-width: 12ch;
+	}
+
+	.rotating-blog-topic {
+		min-width: 10ch;
 	}
 
 	.content-sections {
@@ -695,20 +1037,88 @@ const formatDate = (date: Date) =>
 	}
 
 	.tag-list {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 10px;
+		position: relative;
+		width: 100%;
+		height: 100%;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
+	.tools-orbit {
+		position: relative;
+		height: 240px;
+		margin-top: 20px;
+	}
+
+	.tools-orbit::before {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		width: 80%;
+		height: 64%;
+		border: 1px dashed rgba(165, 178, 193, 0.2);
+		border-radius: 50%;
+		content: '';
+		transform: translate(-50%, -50%);
+	}
+
 	.tag-list li {
+		position: absolute;
+		top: 0;
+		left: 0;
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
 		padding: 8px 12px;
 		color: var(--text-muted);
-		border: 1px solid var(--border);
+		border: 1px solid var(--tool-border);
 		border-radius: 99px;
+		background: var(--tool-background);
 		font-size: 12px;
+	}
+
+	.tool-development {
+		--tool-accent: #78b9ff;
+		--tool-background: rgba(68, 139, 221, 0.1);
+		--tool-border: rgba(120, 185, 255, 0.32);
+		--tool-icon-background: rgba(120, 185, 255, 0.15);
+	}
+
+	.tool-data {
+		--tool-accent: #c39bff;
+		--tool-background: rgba(151, 105, 220, 0.1);
+		--tool-border: rgba(195, 155, 255, 0.32);
+		--tool-icon-background: rgba(195, 155, 255, 0.15);
+	}
+
+	.tool-business {
+		--tool-accent: #70d7a8;
+		--tool-background: rgba(55, 169, 116, 0.1);
+		--tool-border: rgba(112, 215, 168, 0.32);
+		--tool-icon-background: rgba(112, 215, 168, 0.15);
+	}
+
+	.tool-ai {
+		--tool-accent: #ffad76;
+		--tool-background: rgba(220, 119, 68, 0.1);
+		--tool-border: rgba(255, 173, 118, 0.32);
+		--tool-icon-background: rgba(255, 173, 118, 0.15);
+	}
+
+	.tool-icon {
+		display: grid;
+		width: 20px;
+		height: 20px;
+		flex: 0 0 20px;
+		place-items: center;
+		color: var(--tool-accent);
+		border-radius: 6px;
+		background: var(--tool-icon-background);
+		font-family: var(--font-mono);
+		font-size: 10px;
+		font-weight: 700;
+		line-height: 1;
 	}
 
 	@media (max-width: 1100px) {

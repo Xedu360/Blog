@@ -1,6 +1,8 @@
 ---
 title: Primer Xedu's Post
 description: 'El blog de Xedu está activo'
+titleEn: "Xedu's First Post"
+descriptionEn: "Xedu's blog is live."
 pubDate: 'Nov 17 2026'
 heroImage: '../../assets/Luffy.jpg'
 ---

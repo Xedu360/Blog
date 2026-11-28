@@ -3,8 +3,18 @@ const currentPath = Astro.url.pathname;
 ---
 
 <header class="site-header">
-	<nav aria-label="Navegación principal">
-		<a class="brand" href="/" aria-label="Xedu, ir al inicio">
+	<nav
+		aria-label="Navegación principal"
+		data-i18n-aria-label-es="Navegación principal"
+		data-i18n-aria-label-en="Main navigation"
+	>
+		<a
+			class="brand"
+			href="/"
+			aria-label="Xedu, ir al inicio"
+			data-i18n-aria-label-es="Xedu, ir al inicio"
+			data-i18n-aria-label-en="Xedu, go to home"
+		>
 			<span class="brand-mark">X</span>
 			<span class="brand-copy">
 				<strong>Xedu360</strong>
@@ -12,22 +22,58 @@ const currentPath = Astro.url.pathname;
 		</a>
 
 		<div class="nav-links">
-			<a href="/" class:list={{ active: currentPath === '/' }}>Inicio</a>
+			<a href="/" class:list={{ active: currentPath === '/' }}>
+				<span data-i18n-es="Inicio" data-i18n-en="Home">Inicio</span>
+			</a>
 			<a
 				href="/proyectos"
 				class:list={{ active: currentPath.startsWith('/proyectos') || currentPath === '/juego' }}
 			>
-				Proyectos
+				<span data-i18n-es="Proyectos" data-i18n-en="Projects">Proyectos</span>
 			</a>
-			<a href="/blog" class:list={{ active: currentPath.startsWith('/blog') }}>Blog personal</a>
+			<a href="/blog" class:list={{ active: currentPath.startsWith('/blog') }}>
+				<span data-i18n-es="Blog personal" data-i18n-en="Personal blog">Blog personal</span>
+			</a>
 		</div>
 
-		<div class="language-switch" aria-label="Idioma">
-			<span class="selected"><span aria-hidden="true">🇪🇸</span> ES</span>
-			<span><span aria-hidden="true">🇬🇧</span> EN</span>
+		<div
+			class="language-switch"
+			role="group"
+			aria-label="Idioma"
+			data-i18n-aria-label-es="Idioma"
+			data-i18n-aria-label-en="Language"
+		>
+			<button
+				type="button"
+				data-language="es"
+				aria-label="Español"
+				data-i18n-aria-label-es="Español"
+				data-i18n-aria-label-en="Spanish"
+				aria-pressed="true"
+			>
+				<img src="/images/flags/es.png" alt="" width="21" height="14" />
+				<span>ES</span>
+			</button>
+			<button
+				type="button"
+				data-language="en"
+				aria-label="Inglés"
+				data-i18n-aria-label-es="Inglés"
+				data-i18n-aria-label-en="English"
+				aria-pressed="false"
+			>
+				<img src="/images/flags/uk.png" alt="" width="23" height="14" />
+				<span>EN</span>
+			</button>
 		</div>
 	</nav>
 </header>
+
+<script>
+	import { initializeLanguageSwitcher } from '../i18n';
+
+	initializeLanguageSwitcher();
+</script>
 
 <style>
 	.site-header {
@@ -142,17 +188,34 @@ const currentPath = Astro.url.pathname;
 		letter-spacing: 0.12em;
 	}
 
-	.language-switch span {
+	.language-switch button {
 		display: inline-flex;
 		align-items: center;
 		gap: 5px;
 		padding: 5px 8px;
+		color: inherit;
+		border: 0;
+		border-radius: 20px;
+		background: transparent;
+		font: inherit;
+		cursor: pointer;
 	}
 
-	.language-switch .selected {
+	.language-switch button[aria-pressed='true'] {
 		color: var(--text);
-		border-radius: 20px;
 		background: rgba(255, 255, 255, 0.09);
+	}
+
+	.language-switch button:focus-visible {
+		outline: 2px solid var(--cyan);
+		outline-offset: 2px;
+	}
+
+	.language-switch img {
+		display: block;
+		height: 14px;
+		width: auto;
+		object-fit: contain;
 	}
 
 	@media (max-width: 760px) {

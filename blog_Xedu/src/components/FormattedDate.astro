@@ -6,8 +6,8 @@ interface Props {
 const { date } = Astro.props;
 ---
 
-<time datetime={date.toISOString()}>
-	{date.toLocaleDateString('en-us', {
+<time datetime={date.toISOString()} data-i18n-date>
+	{date.toLocaleDateString('es-ES', {
 		year: 'numeric',
 		month: 'short',
 		day: 'numeric',

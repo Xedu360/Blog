@@ -3,93 +3,156 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import ProjectBackLink from '../components/ProjectBackLink.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { getCurrentLanguage, type Language } from '../i18n';
+import { SITE_DESCRIPTION, SITE_DESCRIPTION_EN, SITE_TITLE, SITE_TITLE_EN } from '../consts';
 ---
 
 <!doctype html>
 <html lang="es">
 	<head>
-		<BaseHead title={`Piedra, papel o tijeras | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+		<BaseHead
+			title={`Piedra, papel o tijeras | ${SITE_TITLE}`}
+			titleEn={`Rock, Paper, Scissors | ${SITE_TITLE_EN}`}
+			description={SITE_DESCRIPTION}
+			descriptionEn="An interactive rock-paper-scissors game with a scoreboard, animated rounds, and match history."
+		/>
 	</head>
 	<body>
 		<Header />
 		<main>
-			<ProjectBackLink />
 			<section class="projects-intro">
-				<p class="eyebrow">Proyecto</p>
-				<h1>Piedra, papel o tijeras</h1>
+				<p class="eyebrow" data-i18n-es="Proyecto" data-i18n-en="Project">Proyecto</p>
+				<h1 data-i18n-es="Piedra, papel o tijeras" data-i18n-en="Rock, Paper, Scissors">
+					Piedra, papel o tijeras
+				</h1>
+				<div class="project-back-slot">
+					<ProjectBackLink />
+				</div>
 				<p class="intro-text">
-					Un experimento interactivo de probabilidad básica: tres jugadas, un oponente aleatorio y un
-					marcador que se actualiza en tiempo real.
+					<span
+						data-i18n-es="Un experimento interactivo de probabilidad básica: tres jugadas, un oponente aleatorio y un marcador que se actualiza en tiempo real."
+						data-i18n-en="A basic probability experiment: three moves, a random opponent, and a scoreboard that updates in real time."
+					>Un experimento interactivo de probabilidad básica: tres jugadas, un oponente aleatorio y un marcador que se actualiza en tiempo real.</span>
 				</p>
 			</section>
 
-			<section class="game-card" id="piedra-papel-tijera" aria-labelledby="game-title">
+			<section
+				class="game-card"
+				id="piedra-papel-tijera"
+				aria-labelledby="game-title"
+				data-i18n-aria-label-es="Juego de piedra, papel o tijeras"
+				data-i18n-aria-label-en="Rock, Paper, Scissors game"
+			>
 				<div class="game-heading">
 					<div>
-						<p class="project-number">Interactivo</p>
-						<h2 id="game-title">Piedra, papel o tijeras</h2>
+						<p class="project-number" data-i18n-es="Interactivo" data-i18n-en="Interactive">
+							Interactivo
+						</p>
+						<h2 id="game-title" data-i18n-es="Piedra, papel o tijeras" data-i18n-en="Rock, Paper, Scissors">
+							Piedra, papel o tijeras
+						</h2>
 					</div>
-					<span class="opponent-badge"><span aria-hidden="true">⚙</span> Oponente aleatorio</span>
+					<span class="opponent-badge">
+						<span aria-hidden="true">⚙</span>
+						<span data-i18n-es="Oponente aleatorio" data-i18n-en="Random opponent">Oponente aleatorio</span>
+					</span>
 				</div>
 
-				<div class="scoreboard" aria-label="Estadísticas de partida">
+				<div
+					class="scoreboard"
+					aria-label="Estadísticas de partida"
+					data-i18n-aria-label-es="Estadísticas de partida"
+					data-i18n-aria-label-en="Game statistics"
+				>
 					<div class="score score-win">
 						<strong data-wins>0</strong>
-						<span>Victorias</span>
+						<span data-i18n-es="Victorias" data-i18n-en="Wins">Victorias</span>
 					</div>
 					<div class="score score-loss">
 						<strong data-losses>0</strong>
-						<span>Derrotas</span>
+						<span data-i18n-es="Derrotas" data-i18n-en="Losses">Derrotas</span>
 					</div>
 					<div class="score score-draw">
 						<strong data-draws>0</strong>
-						<span>Empates</span>
+						<span data-i18n-es="Empates" data-i18n-en="Draws">Empates</span>
 					</div>
 				</div>
 
-				<div class="duel" aria-label="Jugadas de la ronda">
+				<div
+					class="duel"
+					aria-label="Jugadas de la ronda"
+					data-i18n-aria-label-es="Jugadas de la ronda"
+					data-i18n-aria-label-en="Round moves"
+				>
 					<div class="player-card">
-						<p>Tú</p>
+						<p data-i18n-es="Tú" data-i18n-en="You">Tú</p>
 						<strong data-player-symbol aria-hidden="true">—</strong>
-						<p data-player-label>Sin jugada</p>
+						<p data-player-label data-i18n-es="Sin jugada" data-i18n-en="No move yet">Sin jugada</p>
 					</div>
 					<span class="versus" aria-hidden="true">vs</span>
 					<div class="player-card">
-						<p>Máquina</p>
+						<p data-i18n-es="Máquina" data-i18n-en="Computer">Máquina</p>
 						<strong data-machine-symbol aria-hidden="true">—</strong>
-						<p data-machine-label>Sin jugada</p>
+						<p data-machine-label data-i18n-es="Sin jugada" data-i18n-en="No move yet">Sin jugada</p>
 					</div>
 				</div>
 
-				<p class="game-status" data-game-status role="status" aria-live="polite">
+				<p
+					class="game-status"
+					data-game-status
+					role="status"
+					aria-live="polite"
+					data-i18n-es="Selecciona una jugada. El marcador se actualiza al instante."
+					data-i18n-en="Choose a move. The scoreboard updates instantly."
+				>
 					Selecciona una jugada. El marcador se actualiza al instante.
 				</p>
 
-				<div class="choices" aria-label="Elige tu jugada">
+				<div
+					class="choices"
+					aria-label="Elige tu jugada"
+					data-i18n-aria-label-es="Elige tu jugada"
+					data-i18n-aria-label-en="Choose your move"
+				>
 					<button class="choice" type="button" data-choice="piedra" aria-pressed="false">
 						<span class="choice-icon" aria-hidden="true">✊</span>
-						<span>Piedra</span>
+						<span data-i18n-es="Piedra" data-i18n-en="Rock">Piedra</span>
 					</button>
 					<button class="choice" type="button" data-choice="papel" aria-pressed="false">
 						<span class="choice-icon" aria-hidden="true">✋</span>
-						<span>Papel</span>
+						<span data-i18n-es="Papel" data-i18n-en="Paper">Papel</span>
 					</button>
 					<button class="choice" type="button" data-choice="tijera" aria-pressed="false">
 						<span class="choice-icon" aria-hidden="true">✌️</span>
-						<span>Tijeras</span>
+						<span data-i18n-es="Tijeras" data-i18n-en="Scissors">Tijeras</span>
 					</button>
 				</div>
 
 				<div class="game-actions">
 					<button class="replay-button" type="button" data-replay disabled>
-						<span aria-hidden="true">↻</span> Volver a jugar
+						<span aria-hidden="true">↻</span>
+						<span data-i18n-es="Volver a jugar" data-i18n-en="Play again">Volver a jugar</span>
 					</button>
-					<button class="reset-button" type="button" data-reset>Reiniciar marcador</button>
+					<button
+						class="reset-button"
+						type="button"
+						data-reset
+						data-i18n-es="Reiniciar marcador"
+						data-i18n-en="Reset scoreboard"
+					>Reiniciar marcador</button>
 				</div>
 
-				<section class="history-section" data-history-section aria-label="Historial de partidas" hidden>
-					<p class="history-title">Últimas rondas</p>
+				<section
+					class="history-section"
+					data-history-section
+					aria-label="Historial de partidas"
+					data-i18n-aria-label-es="Historial de partidas"
+					data-i18n-aria-label-en="Match history"
+					hidden
+				>
+					<p class="history-title" data-i18n-es="Últimas rondas" data-i18n-en="Recent rounds">
+						Últimas rondas
+					</p>
 					<ol class="history-list" data-history-list></ol>
 				</section>
 			</section>
@@ -102,11 +165,27 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	type Choice = 'piedra' | 'papel' | 'tijera';
 	type Outcome = 'win' | 'loss' | 'draw';
 
+	import { getCurrentLanguage, type Language } from '../i18n';
+
 	const choices: Choice[] = ['piedra', 'papel', 'tijera'];
-	const moves: Record<Choice, { label: string; emoji: string }> = {
-		piedra: { label: 'Piedra', emoji: '✊' },
-		papel: { label: 'Papel', emoji: '✋' },
-		tijera: { label: 'Tijeras', emoji: '✌️' },
+	const moves: Record<Choice, { label: Record<Language, string>; emoji: string }> = {
+		piedra: { label: { es: 'Piedra', en: 'Rock' }, emoji: '✊' },
+		papel: { label: { es: 'Papel', en: 'Paper' }, emoji: '✋' },
+		tijera: { label: { es: 'Tijeras', en: 'Scissors' }, emoji: '✌️' },
+	};
+	const messages: Record<Language, { noMove: string; calculating: string; ready: string; generating: string }> = {
+		es: {
+			noMove: 'Sin jugada',
+			calculating: 'Calculando…',
+			ready: 'Selecciona una jugada. El marcador se actualiza al instante.',
+			generating: 'Generando respuesta…',
+		},
+		en: {
+			noMove: 'No move yet',
+			calculating: 'Calculating…',
+			ready: 'Choose a move. The scoreboard updates instantly.',
+			generating: 'Generating response…',
+		},
 	};
 	const buttons = document.querySelectorAll<HTMLButtonElement>('[data-choice]');
 	const winsNode = document.querySelector<HTMLElement>('[data-wins]');
@@ -145,10 +224,10 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		outcome: Outcome;
 	};
 
-	const outcomeLabels: Record<Outcome, string> = {
-		win: 'Victoria',
-		loss: 'Derrota',
-		draw: 'Empate',
+	const outcomeLabels: Record<Outcome, Record<Language, string>> = {
+		win: { es: 'Victoria', en: 'Win' },
+		loss: { es: 'Derrota', en: 'Loss' },
+		draw: { es: 'Empate', en: 'Draw' },
 	};
 	const history: HistoryRound[] = [];
 	let wins = 0;
@@ -157,6 +236,9 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	let rollingInterval: ReturnType<typeof setInterval> | undefined;
 	let finishTimeout: ReturnType<typeof setTimeout> | undefined;
 	let isRolling = false;
+	let activePlayerChoice: Choice | undefined;
+	let activeMachineChoice: Choice | undefined;
+	let activeOutcome: Outcome | undefined;
 
 	function randomChoice(): Choice {
 		return choices[Math.floor(Math.random() * choices.length)];
@@ -181,6 +263,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	}
 
 	function renderHistory() {
+		const language = getCurrentLanguage();
 		historyList.replaceChildren();
 		history.forEach((round) => {
 			const item = document.createElement('li');
@@ -190,18 +273,38 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 			matchup.className = 'history-matchup';
 			matchup.setAttribute(
 				'aria-label',
-				`Tú: ${moves[round.player].label}; máquina: ${moves[round.machine].label}`,
+				language === 'es'
+					? `Tú: ${moves[round.player].label[language]}; máquina: ${moves[round.machine].label[language]}`
+					: `You: ${moves[round.player].label[language]}; computer: ${moves[round.machine].label[language]}`,
 			);
 			matchup.textContent = `${moves[round.player].emoji}  vs  ${moves[round.machine].emoji}`;
 
 			const outcome = document.createElement('span');
 			outcome.className = `history-outcome outcome-${round.outcome}`;
-			outcome.textContent = outcomeLabels[round.outcome];
+			outcome.textContent = outcomeLabels[round.outcome][language];
 
 			item.append(matchup, outcome);
 			historyList.append(item);
 		});
 		historySection.hidden = history.length === 0;
+	}
+
+	function updateLocalizedRound() {
+		const language = getCurrentLanguage();
+		playerLabelNode.textContent = activePlayerChoice
+			? moves[activePlayerChoice].label[language]
+			: messages[language].noMove;
+		machineLabelNode.textContent = isRolling
+			? messages[language].calculating
+			: activeMachineChoice
+				? moves[activeMachineChoice].label[language]
+				: messages[language].noMove;
+		gameStatusNode.textContent = isRolling
+			? messages[language].generating
+			: activeOutcome
+				? outcomeLabels[activeOutcome][language]
+				: messages[language].ready;
+		renderHistory();
 	}
 
 	function resetRound() {
@@ -210,17 +313,18 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		rollingInterval = undefined;
 		finishTimeout = undefined;
 		isRolling = false;
+		activePlayerChoice = undefined;
+		activeMachineChoice = undefined;
+		activeOutcome = undefined;
 
 		playerSymbolNode.textContent = '—';
-		playerLabelNode.textContent = 'Sin jugada';
 		machineSymbolNode.textContent = '—';
 		machineSymbolNode.classList.remove('is-rolling');
-		machineLabelNode.textContent = 'Sin jugada';
-		gameStatusNode.textContent = 'Selecciona una jugada. El marcador se actualiza al instante.';
 		gameStatusNode.removeAttribute('data-outcome');
 		replayButton.disabled = true;
 		setChoiceButtonsDisabled(false);
 		buttons.forEach((button) => button.setAttribute('aria-pressed', 'false'));
+		updateLocalizedRound();
 	}
 
 	function play(playerChoice: Choice) {
@@ -228,12 +332,16 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		isRolling = true;
 
 		const machineChoice = randomChoice();
+		activePlayerChoice = playerChoice;
+		activeMachineChoice = machineChoice;
+		activeOutcome = undefined;
+		const language = getCurrentLanguage();
 		playerSymbolNode.textContent = moves[playerChoice].emoji;
-		playerLabelNode.textContent = moves[playerChoice].label;
+		playerLabelNode.textContent = moves[playerChoice].label[language];
 		machineSymbolNode.textContent = moves[randomChoice()].emoji;
 		machineSymbolNode.classList.add('is-rolling');
-		machineLabelNode.textContent = 'Calculando…';
-		gameStatusNode.textContent = 'Generando respuesta…';
+		machineLabelNode.textContent = messages[language].calculating;
+		gameStatusNode.textContent = messages[language].generating;
 		gameStatusNode.removeAttribute('data-outcome');
 		replayButton.disabled = false;
 		setChoiceButtonsDisabled(true);
@@ -252,6 +360,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 			isRolling = false;
 
 			const outcome = getOutcome(playerChoice, machineChoice);
+			activeOutcome = outcome;
 			if (outcome === 'win') wins += 1;
 			if (outcome === 'loss') losses += 1;
 			if (outcome === 'draw') draws += 1;
@@ -261,8 +370,8 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 			drawsNode.textContent = String(draws);
 			machineSymbolNode.textContent = moves[machineChoice].emoji;
 			machineSymbolNode.classList.remove('is-rolling');
-			machineLabelNode.textContent = moves[machineChoice].label;
-			gameStatusNode.textContent = outcomeLabels[outcome];
+			machineLabelNode.textContent = moves[machineChoice].label[getCurrentLanguage()];
+			gameStatusNode.textContent = outcomeLabels[outcome][getCurrentLanguage()];
 			gameStatusNode.dataset.outcome = outcome;
 			replayButton.disabled = false;
 			setChoiceButtonsDisabled(false);
@@ -296,6 +405,9 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		history.length = 0;
 		renderHistory();
 	});
+
+	document.addEventListener('site:languagechange', updateLocalizedRound);
+	updateLocalizedRound();
 </script>
 
 <style>
@@ -304,8 +416,44 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	}
 
 	.projects-intro {
+		display: grid;
+		grid-template-areas:
+			"eyebrow back"
+			"title back"
+			"description description";
+		grid-template-columns: minmax(0, 1fr) auto;
+		column-gap: 24px;
 		max-width: 1220px;
 		margin: 0 auto 40px;
+	}
+
+	.eyebrow {
+		grid-area: eyebrow;
+	}
+
+	.projects-intro h1 {
+		grid-area: title;
+	}
+
+	.project-back-slot {
+		display: flex;
+		grid-area: back;
+		align-items: center;
+		justify-content: flex-end;
+	}
+
+	.intro-text {
+		grid-area: description;
+	}
+
+	@media (max-width: 600px) {
+		.projects-intro {
+			grid-template-areas:
+				"eyebrow back"
+				"title title"
+				"description description";
+			column-gap: 12px;
+		}
 	}
 
 	.eyebrow,
@@ -698,6 +846,11 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 		.projects-intro {
 			margin-bottom: 28px;
+		}
+
+		.project-title-row {
+			flex-direction: column;
+			gap: 12px;
 		}
 
 		.intro-text {

@@ -2,7 +2,7 @@
 import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
-import { SITE_TITLE } from '../../consts';
+import { SITE_TITLE, SITE_TITLE_EN } from '../../consts';
 ---
 
 <!doctype html>
@@ -10,7 +10,9 @@ import { SITE_TITLE } from '../../consts';
 	<head>
 		<BaseHead
 			title={`Proyectos | ${SITE_TITLE}`}
+			titleEn={`Projects | ${SITE_TITLE_EN}`}
 			description="Juegos, herramientas y experimentos interactivos creados por Xedu."
+			descriptionEn="Games, tools, and interactive experiments created by Xedu."
 		/>
 	</head>
 	<body>
@@ -18,13 +20,21 @@ import { SITE_TITLE } from '../../consts';
 		<main>
 			<section class="projects-intro">
 
-				<h1>Proyectos</h1>
+				<h1 data-i18n-es="Proyectos" data-i18n-en="Projects">Proyectos</h1>
 				<p class="intro-text">
-					Herramientas, juegos y experimentos que utilizo de vez en cuando.
+					<span
+						data-i18n-es="Herramientas, juegos y experimentos que utilizo de vez en cuando."
+						data-i18n-en="Tools, games, and experiments I use from time to time."
+					>Herramientas, juegos y experimentos que utilizo de vez en cuando.</span>
 				</p>
 			</section>
 
-			<section class="project-grid" aria-label="Proyectos disponibles">
+			<section
+				class="project-grid"
+				aria-label="Proyectos disponibles"
+				data-i18n-aria-label-es="Proyectos disponibles"
+				data-i18n-aria-label-en="Available projects"
+			>
 				<a class="project-card" href="/juego" aria-labelledby="rock-paper-scissors-title">
 					<div class="project-cover">
 						<div class="game-symbols" aria-hidden="true">
@@ -32,18 +42,33 @@ import { SITE_TITLE } from '../../consts';
 							<span>✋</span>
 							<span>✌️</span>
 						</div>
-						<span class="project-type">Juego</span>
+						<span class="project-type" data-i18n-es="Juego" data-i18n-en="Game">Juego</span>
 					</div>
 					<div class="project-content">
-						<h2 id="rock-paper-scissors-title">Piedra, papel o tijeras</h2>
+						<h2
+							id="rock-paper-scissors-title"
+							data-i18n-es="Piedra, papel o tijeras"
+							data-i18n-en="Rock, Paper, Scissors"
+						>Piedra, papel o tijeras</h2>
 						<p>
-							Un juego interactivo contra la máquina con marcador, animaciones y algo de espectáculo.
+							<span
+								data-i18n-es="Un juego interactivo contra la máquina con marcador, animaciones y algo de espectáculo."
+								data-i18n-en="An interactive game against the computer, with a scoreboard, animations, and a little spectacle."
+							>Un juego interactivo contra la máquina con marcador, animaciones y algo de espectáculo.</span>
 						</p>
-						<ul class="tag-list" aria-label="Tecnologías y temas">
-							<li>Interacción</li>
-							<li>Probabilidad</li>
+						<ul
+							class="tag-list"
+							aria-label="Tecnologías y temas"
+							data-i18n-aria-label-es="Tecnologías y temas"
+							data-i18n-aria-label-en="Technologies and topics"
+						>
+							<li data-i18n-es="Interacción" data-i18n-en="Interaction">Interacción</li>
+							<li data-i18n-es="Probabilidad" data-i18n-en="Probability">Probabilidad</li>
 						</ul>
-						<span class="explore-link">Explorar <span aria-hidden="true">↗</span></span>
+						<span class="explore-link">
+							<span data-i18n-es="Explorar" data-i18n-en="Explore">Explorar</span>
+							<span aria-hidden="true">↗</span>
+						</span>
 					</div>
 				</a>
 				<a class="project-card" href="/selector-aleatorio" aria-labelledby="random-selector-title">
@@ -53,17 +78,25 @@ import { SITE_TITLE } from '../../consts';
 							<span>?</span>
 							<span>C</span>
 						</div>
-						<span class="project-type">Seleccionador</span>
+						<span class="project-type" data-i18n-es="Seleccionador" data-i18n-en="Picker">Seleccionador</span>
 					</div>
 					<div class="project-content">
-						<h2 id="random-selector-title">Seleccionador aleatorio</h2>
+						<h2 id="random-selector-title" data-i18n-es="Seleccionador aleatorio" data-i18n-en="Random Picker">
+							Seleccionador aleatorio
+						</h2>
 						<p>
-							Escribe una lista de posibilidades y deja que el azar seleccione por ti.
+							<span
+								data-i18n-es="Escribe una lista de posibilidades y deja que el azar seleccione por ti."
+								data-i18n-en="Enter a list of options and let chance choose for you."
+							>Escribe una lista de posibilidades y deja que el azar seleccione por ti.</span>
 						</p>
-						<ul class="tag-list" aria-label="Temas">
-							<li>Sorteo</li>
+						<ul class="tag-list" aria-label="Temas" data-i18n-aria-label-es="Temas" data-i18n-aria-label-en="Topics">
+							<li data-i18n-es="Sorteo" data-i18n-en="Drawing">Sorteo</li>
 						</ul>
-						<span class="explore-link">Explorar <span aria-hidden="true">↗</span></span>
+						<span class="explore-link">
+							<span data-i18n-es="Explorar" data-i18n-en="Explore">Explorar</span>
+							<span aria-hidden="true">↗</span>
+						</span>
 					</div>
 				</a>
 			</section>

@@ -3,7 +3,8 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import ProjectBackLink from '../components/ProjectBackLink.astro';
-import { SITE_TITLE } from '../consts';
+import { getCurrentLanguage, type Language } from '../i18n';
+import { SITE_TITLE, SITE_TITLE_EN } from '../consts';
 ---
 
 <!doctype html>
@@ -11,48 +12,80 @@ import { SITE_TITLE } from '../consts';
 	<head>
 		<BaseHead
 			title={`Seleccionador aleatorio | ${SITE_TITLE}`}
+			titleEn={`Random Picker | ${SITE_TITLE_EN}`}
 			description="Añade posibilidades y deja que el azar elija por ti."
+			descriptionEn="Add options and let chance choose for you."
 		/>
 	</head>
 	<body>
 		<Header />
 		<main>
-			<ProjectBackLink />
 			<section class="project-intro">
-				<p class="eyebrow">Proyecto</p>
-				<h1>Seleccionador aleatorio</h1>
+				<p class="eyebrow" data-i18n-es="Proyecto" data-i18n-en="Project">Proyecto</p>
+				<h1 data-i18n-es="Seleccionador aleatorio" data-i18n-en="Random Picker">
+					Seleccionador aleatorio
+				</h1>
+				<div class="project-back-slot">
+					<ProjectBackLink />
+				</div>
 				<p>
-					Añade palabras o frases, indica cuántas quieres elegir y deja que el azar decida.
+					<span
+						data-i18n-es="Añade palabras o frases, indica cuántas quieres elegir y deja que el azar decida."
+						data-i18n-en="Add words or phrases, choose how many to draw, and let chance decide."
+					>Añade palabras o frases, indica cuántas quieres elegir y deja que el azar decida.</span>
 				</p>
 			</section>
 
-			<section class="selector-panel" aria-labelledby="selector-title">
+			<section
+				class="selector-panel"
+				aria-labelledby="selector-title"
+				data-i18n-aria-label-es="Seleccionador aleatorio"
+				data-i18n-aria-label-en="Random picker"
+			>
 				<div class="panel-heading">
 					<div>
-						<p class="panel-kicker">Decide al azar</p>
-						<h2 id="selector-title">¿Qué opciones tienes?</h2>
+						<p class="panel-kicker" data-i18n-es="Decide al azar" data-i18n-en="Let chance decide">
+							Decide al azar
+						</p>
+						<h2 id="selector-title" data-i18n-es="¿Qué opciones tienes?" data-i18n-en="What are your options?">
+							¿Qué opciones tienes?
+						</h2>
 					</div>
 				</div>
 
 				<div class="options-heading">
-					<h3>Posibilidades</h3>
+					<h3 data-i18n-es="Posibilidades" data-i18n-en="Options">Posibilidades</h3>
 					<button class="add-button" type="button" data-add-option>
-						<span aria-hidden="true">+</span> Añadir opción
+						<span aria-hidden="true">+</span>
+						<span data-i18n-es="Añadir opción" data-i18n-en="Add option">Añadir opción</span>
 					</button>
 				</div>
 
-				<ol class="options-list" data-options-list aria-label="Posibilidades para sortear">
+				<ol
+					class="options-list"
+					data-options-list
+					aria-label="Posibilidades para sortear"
+					data-i18n-aria-label-es="Posibilidades para sortear"
+					data-i18n-aria-label-en="Options to draw from"
+				>
 					<li class="option-row" data-option-row>
-						<label class="sr-only" for="possibility-1">Posibilidad 1</label>
+						<label class="sr-only" for="possibility-1" data-option-label>Posibilidad 1</label>
 						<input
 							class="option-input"
 							id="possibility-1"
 							data-option
 							type="text"
 							placeholder="Escribe una palabra o frase..."
+							data-i18n-placeholder-es="Escribe una palabra o frase..."
+							data-i18n-placeholder-en="Type a word or phrase..."
 							autocomplete="off"
 						/>
-						<button class="remove-button" type="button" data-remove-option aria-label="Eliminar posibilidad 1">
+						<button
+							class="remove-button"
+							type="button"
+							data-remove-option
+							aria-label="Eliminar posibilidad 1"
+						>
 							<span aria-hidden="true">×</span>
 						</button>
 					</li>
@@ -66,6 +99,8 @@ import { SITE_TITLE } from '../consts';
 							data-option
 							type="text"
 							placeholder="Escribe una palabra o frase..."
+							data-i18n-placeholder-es="Escribe una palabra o frase..."
+							data-i18n-placeholder-en="Type a word or phrase..."
 							autocomplete="off"
 						/>
 						<button class="remove-button" type="button" data-remove-option>
@@ -76,8 +111,15 @@ import { SITE_TITLE } from '../consts';
 
 				<div class="selection-settings">
 					<div>
-						<label for="selection-count">¿Cuántas quieres que salgan?</label>
-						<p class="settings-help" data-count-help>Añade posibilidades para empezar.</p>
+						<label for="selection-count" data-i18n-es="¿Cuántas quieres que salgan?" data-i18n-en="How many should be drawn?">
+							¿Cuántas quieres que salgan?
+						</label>
+						<p
+							class="settings-help"
+							data-count-help
+							data-i18n-es="Añade posibilidades para empezar."
+							data-i18n-en="Add options to get started."
+						>Añade posibilidades para empezar.</p>
 					</div>
 					<input
 						class="count-input"
@@ -94,14 +136,29 @@ import { SITE_TITLE } from '../consts';
 				</div>
 
 				<button class="draw-button" type="button" data-draw disabled>
-					<span aria-hidden="true">✳</span> Elegir al azar
+					<span aria-hidden="true">✳</span>
+					<span data-i18n-es="Elegir al azar" data-i18n-en="Draw at random">Elegir al azar</span>
 				</button>
-				<p class="selection-status" data-selection-status role="status" aria-live="polite">
+				<p
+					class="selection-status"
+					data-selection-status
+					role="status"
+					aria-live="polite"
+					data-i18n-es="Los resultados aparecerán aquí."
+					data-i18n-en="Your results will appear here."
+				>
 					Los resultados aparecerán aquí.
 				</p>
 
-				<section class="results-panel" data-results-panel aria-label="Opciones seleccionadas" hidden>
-					<h3>Tu selección</h3>
+				<section
+					class="results-panel"
+					data-results-panel
+					aria-label="Opciones seleccionadas"
+					data-i18n-aria-label-es="Opciones seleccionadas"
+					data-i18n-aria-label-en="Selected options"
+					hidden
+				>
+					<h3 data-i18n-es="Tu selección" data-i18n-en="Your selection">Tu selección</h3>
 					<ol class="results-list" data-results-list></ol>
 				</section>
 			</section>
@@ -111,6 +168,8 @@ import { SITE_TITLE } from '../consts';
 </html>
 
 <script>
+	import { getCurrentLanguage, type Language } from '../i18n';
+
 	const optionsList = document.querySelector<HTMLOListElement>('[data-options-list]');
 	const optionTemplate = document.querySelector<HTMLTemplateElement>('#option-row-template');
 	const addOptionButton = document.querySelector<HTMLButtonElement>('[data-add-option]');
@@ -138,6 +197,20 @@ import { SITE_TITLE } from '../consts';
 	}
 
 	let nextOptionId = 1;
+	let selectionStatusState: { kind: 'idle' } | { kind: 'invalid' } | { kind: 'selected'; count: number } = {
+		kind: 'idle',
+	};
+
+	const messages: Record<Language, { idle: string; invalid: string }> = {
+		es: {
+			idle: 'Los resultados aparecerán aquí.',
+			invalid: 'Elige una cantidad válida según las posibilidades disponibles.',
+		},
+		en: {
+			idle: 'Your results will appear here.',
+			invalid: 'Choose a valid amount based on the available options.',
+		},
+	};
 
 	function getOptions(): string[] {
 		return Array.from(optionsList.querySelectorAll<HTMLInputElement>('[data-option]'))
@@ -148,7 +221,37 @@ import { SITE_TITLE } from '../consts';
 	function clearResults() {
 		resultsPanel.hidden = true;
 		resultsList.replaceChildren();
-		selectionStatus.textContent = 'Los resultados aparecerán aquí.';
+		selectionStatusState = { kind: 'idle' };
+		updateSelectionStatus();
+	}
+
+	function updateSelectionStatus() {
+		const language = getCurrentLanguage();
+		if (selectionStatusState.kind === 'idle') {
+			selectionStatus.textContent = messages[language].idle;
+		} else if (selectionStatusState.kind === 'invalid') {
+			selectionStatus.textContent = messages[language].invalid;
+		} else if (language === 'en') {
+			selectionStatus.textContent = `${selectionStatusState.count} option${selectionStatusState.count === 1 ? '' : 's'} selected.`;
+		} else {
+			selectionStatus.textContent = `Se han elegido ${selectionStatusState.count} ${selectionStatusState.count === 1 ? 'opción' : 'opciones'}.`;
+		}
+	}
+
+	function updateOptionLabels() {
+		const language = getCurrentLanguage();
+		optionsList.querySelectorAll<HTMLLIElement>('[data-option-row]').forEach((row, index) => {
+			const label = row.querySelector<HTMLLabelElement>('[data-option-label]');
+			const removeButton = row.querySelector<HTMLButtonElement>('[data-remove-option]');
+			const number = index + 1;
+			const noun = language === 'en' ? 'Option' : 'Posibilidad';
+
+			if (label) label.textContent = `${noun} ${number}`;
+			removeButton?.setAttribute(
+				'aria-label',
+				language === 'en' ? `Remove option ${number}` : `Eliminar posibilidad ${number}`,
+			);
+		});
 	}
 
 	function updateControls() {
@@ -160,9 +263,14 @@ import { SITE_TITLE } from '../consts';
 			selectionCountInput.value = String(options.length);
 		}
 
-		countHelp.textContent = options.length
-			? `${options.length} ${options.length === 1 ? 'posibilidad disponible' : 'posibilidades disponibles'}.`
-			: 'Añade posibilidades para empezar.';
+		const language = getCurrentLanguage();
+		if (options.length === 0) {
+			countHelp.textContent = language === 'en' ? 'Add options to get started.' : 'Añade posibilidades para empezar.';
+		} else if (language === 'en') {
+			countHelp.textContent = `${options.length} option${options.length === 1 ? '' : 's'} available.`;
+		} else {
+			countHelp.textContent = `${options.length} ${options.length === 1 ? 'posibilidad disponible' : 'posibilidades disponibles'}.`;
+		}
 		drawButton.disabled = options.length === 0;
 	}
 
@@ -178,11 +286,18 @@ import { SITE_TITLE } from '../consts';
 		}
 
 		label.htmlFor = id;
-		label.textContent = `Posibilidad ${nextOptionId}`;
+		label.textContent = `${getCurrentLanguage() === 'en' ? 'Option' : 'Posibilidad'} ${nextOptionId}`;
 		input.id = id;
-		removeButton.setAttribute('aria-label', `Eliminar posibilidad ${nextOptionId}`);
+		removeButton.setAttribute(
+			'aria-label',
+			getCurrentLanguage() === 'en'
+				? `Remove option ${nextOptionId}`
+				: `Eliminar posibilidad ${nextOptionId}`,
+		);
 		optionsList.append(row);
+		document.dispatchEvent(new Event('site:translate'));
 		updateControls();
+		updateOptionLabels();
 		clearResults();
 		input.focus();
 	});
@@ -201,6 +316,7 @@ import { SITE_TITLE } from '../consts';
 
 		removeButton.closest('[data-option-row]')?.remove();
 		updateControls();
+		updateOptionLabels();
 		clearResults();
 	});
 
@@ -210,7 +326,8 @@ import { SITE_TITLE } from '../consts';
 		const options = getOptions();
 		const count = Number(selectionCountInput.value);
 		if (!Number.isInteger(count) || count < 1 || count > options.length) {
-			selectionStatus.textContent = 'Elige una cantidad válida según las posibilidades disponibles.';
+			selectionStatusState = { kind: 'invalid' };
+			updateSelectionStatus();
 			return;
 		}
 
@@ -241,10 +358,18 @@ import { SITE_TITLE } from '../consts';
 		});
 
 		resultsPanel.hidden = false;
-		selectionStatus.textContent = `Se han elegido ${count} ${count === 1 ? 'opción' : 'opciones'}.`;
+		selectionStatusState = { kind: 'selected', count };
+		updateSelectionStatus();
 	});
 
 	updateControls();
+	updateSelectionStatus();
+	updateOptionLabels();
+	document.addEventListener('site:languagechange', () => {
+		updateControls();
+		updateSelectionStatus();
+		updateOptionLabels();
+	});
 </script>
 
 <style>
@@ -253,9 +378,49 @@ import { SITE_TITLE } from '../consts';
 	}
 
 	.project-intro {
+		display: grid;
+		grid-template-areas:
+			"eyebrow back"
+			"title back"
+			"description description";
+		grid-template-columns: minmax(0, 1fr) auto;
+		column-gap: 24px;
 		max-width: 1220px;
 		margin: 0 auto 40px;
 		text-align: left;
+	}
+
+	.eyebrow {
+		grid-area: eyebrow;
+	}
+
+	.project-intro h1 {
+		grid-area: title;
+	}
+
+	.project-back-slot {
+		display: flex;
+		grid-area: back;
+		align-items: center;
+		justify-content: flex-end;
+	}
+
+	.project-intro > p:last-child {
+		grid-area: description;
+		max-width: 680px;
+		margin: 16px 0 0;
+		color: var(--text-muted);
+		font-size: 17px;
+	}
+
+	@media (max-width: 600px) {
+		.project-intro {
+			grid-template-areas:
+				"eyebrow back"
+				"title title"
+				"description description";
+			column-gap: 12px;
+		}
 	}
 
 	.eyebrow,
@@ -278,13 +443,6 @@ import { SITE_TITLE } from '../consts';
 		font-size: clamp(40px, 5vw, 68px);
 		letter-spacing: -0.06em;
 		line-height: 1.02;
-	}
-
-	.project-intro > p:last-child {
-		max-width: 680px;
-		margin: 16px 0 0;
-		color: var(--text-muted);
-		font-size: 17px;
 	}
 
 	.selector-panel {
@@ -521,6 +679,11 @@ import { SITE_TITLE } from '../consts';
 
 		.project-intro {
 			margin-bottom: 28px;
+		}
+
+		.project-title-row {
+			flex-direction: column;
+			gap: 12px;
 		}
 
 		.options-heading {
