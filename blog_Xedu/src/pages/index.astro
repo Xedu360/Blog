@@ -116,6 +116,66 @@ const education = [
 	},
 ];
 
+const merits = [
+	{
+		year: '2025',
+		image: '/images/merits/ideas-upv.png',
+		alt: 'IDEAS UPV',
+		description:
+			'Ganador del Week Emprende 2025 de IDEAS UPV a la mejor idea de Start-Up.',
+		descriptionEn:
+			'Winner of IDEAS UPV Week Emprende 2025 for the best Start-Up idea.',
+	},
+	{
+		year: '2023',
+		image: '/images/merits/reto-ikea-upv.png',
+		alt: 'Reto IKEA-UPV',
+		description:
+			'Premiado en el Reto IKEA-UPV por un proyecto de alquiler de muebles asequible y personalizado para estudiantes.',
+		descriptionEn:
+			'Awarded at the IKEA-UPV Challenge for an affordable, personalized furniture rental project for students.',
+	},
+	{
+		year: '2023',
+		image: '/images/merits/quedate.png',
+		alt: 'Quédate',
+		description:
+			'Seleccionado en la 7.ª edición de Quédate, programa de desarrollo de talento UPV.',
+		descriptionEn:
+			'Selected for the 7th edition of Quédate, UPV’s talent development program.',
+	},
+	{
+		year: '2022',
+		image: '/images/merits/paper-pda-battery-2022.png',
+		alt: 'Predicting PDA battery health using machine learning methods',
+		linkUrl: 'https://imm.webs.upv.es/jornadas/proceedings/Modelling2022.pdf',
+		linkLabel: 'Artículo científico',
+		linkLabelEn: 'Scientific article',
+		description:
+			' publicado en colaboración con Inditex, estudiando la degradación de las baterías de las PDAs a través de modelos de ML.',
+		descriptionEn:
+			' published in collaboration with Inditex, studying PDA battery degradation using ML models.',
+	},
+	{
+		year: '2021',
+		image: '/images/merits/debat-upv.png',
+		alt: 'Debat UPV',
+		description:
+			'Miembro del equipo de debate de la UPV en competiciones universitarias.',
+		descriptionEn:
+			'Member of the UPV debate team at university competitions.',
+	},
+	{
+		year: '2020',
+		image: '/images/merits/rugby-cv.png',
+		alt: 'Federación de Rugby de la Comunidad Valenciana',
+		description:
+			'Deportista de élite con la Federación de Rugby de la Comunidad Valenciana.',
+		descriptionEn:
+			'Elite athlete with the Valencian Community Rugby Federation.',
+	},
+];
+
 const tools = [
 	{ name: 'Python', category: 'development', icon: '</>' },
 	{ name: 'Business Central', category: 'business', icon: '▦' },
@@ -361,6 +421,73 @@ const tools = [
 						</ol>
 					</section>
 				</div>
+
+				<section class="content-section merits-section" id="merits" aria-labelledby="merits-title">
+					<p
+						class="section-kicker"
+						id="merits-title"
+						data-i18n-es="03 — Otros méritos"
+						data-i18n-en="03 — Other Achievements"
+					>
+						03 — Otros méritos
+					</p>
+					<div
+						class="merits-carousel"
+						role="region"
+						aria-label="Otros méritos"
+						data-i18n-aria-label-es="Otros méritos"
+						data-i18n-aria-label-en="Other achievements"
+						tabindex="0"
+					>
+						<ul class="merit-list">
+							{merits.map((merit) => (
+								<li class="merit-card">
+									<div class="merit-image">
+										<img
+											src={merit.image}
+											alt={merit.alt}
+											data-i18n-alt-es={merit.alt}
+											data-i18n-alt-en={merit.alt}
+											width="560"
+											height="560"
+											loading="lazy"
+											decoding="async"
+										/>
+									</div>
+									<p class="merit-year">{merit.year}</p>
+									<p class="merit-description">
+										{merit.linkUrl ? (
+											<>
+												<a
+													href={merit.linkUrl}
+													target="_blank"
+													rel="noreferrer"
+													data-i18n-es={merit.linkLabel}
+													data-i18n-en={merit.linkLabelEn}
+												>
+													{merit.linkLabel}
+												</a>
+												<span
+													data-i18n-es={merit.description}
+													data-i18n-en={merit.descriptionEn}
+												>
+													{merit.description}
+												</span>
+											</>
+										) : (
+											<span
+												data-i18n-es={merit.description}
+												data-i18n-en={merit.descriptionEn}
+											>
+												{merit.description}
+											</span>
+										)}
+									</p>
+								</li>
+							))}
+						</ul>
+					</div>
+				</section>
 
 				<section
 					class="about-grid"
@@ -937,6 +1064,69 @@ const tools = [
 		color: var(--text-muted);
 		font-size: 15px;
 		line-height: 1.7;
+	}
+
+	.merits-section {
+		margin: -28px 0 90px;
+	}
+
+	.merits-carousel {
+		overflow-x: auto;
+		padding: 4px 2px 18px;
+		scrollbar-color: var(--muted) transparent;
+		scroll-snap-type: x mandatory;
+	}
+
+	.merits-carousel:focus-visible {
+		outline: 2px solid var(--cyan);
+		outline-offset: 4px;
+	}
+
+	.merit-list {
+		display: flex;
+		gap: 20px;
+		width: max-content;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.merit-card {
+		flex: 0 0 clamp(210px, 24vw, 260px);
+		scroll-snap-align: start;
+	}
+
+	.merit-image {
+		display: flex;
+		aspect-ratio: 1;
+		align-items: center;
+		justify-content: center;
+		padding: 24px;
+		overflow: hidden;
+		border: 1px solid var(--border);
+		border-radius: 12px;
+		background: #fff;
+	}
+
+	.merit-image img {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+	}
+
+	.merit-year {
+		margin: 15px 0 5px;
+		color: var(--cyan);
+		font-size: 13px;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+	}
+
+	.merit-description {
+		margin: 0;
+		color: var(--text-muted);
+		font-size: 15px;
+		line-height: 1.65;
 	}
 
 	.post-card h3 {
