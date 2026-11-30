@@ -7,6 +7,8 @@ import spanishCvUrl from '../assets/Eduardo Gómez Fernández CV.pdf?url';
 import englishCvUrl from '../assets/Eduardo Gomez Fernandez CV.pdf?url';
 import { SITE_DESCRIPTION, SITE_DESCRIPTION_EN, SITE_TITLE, SITE_TITLE_EN } from '../consts';
 
+const siteUrl = Astro.site?.toString();
+
 const posts = (await getCollection('blog'))
 	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
 	.slice(0, 3);
@@ -204,6 +206,29 @@ const tools = [
 			description={SITE_DESCRIPTION}
 			descriptionEn={SITE_DESCRIPTION_EN}
 		/>
+		<script type="application/ld+json" set:html={JSON.stringify({
+			'@context': 'https://schema.org',
+			'@graph': [
+				{
+					'@type': 'WebSite',
+					name: SITE_TITLE,
+					url: siteUrl,
+					inLanguage: 'es',
+				},
+				{
+					'@type': 'Person',
+					name: 'Eduardo Gómez Fernández',
+					alternateName: 'Xedu',
+					jobTitle: 'Científico de datos',
+					url: siteUrl,
+					mainEntityOfPage: siteUrl,
+					homeLocation: {
+						'@type': 'Place',
+						name: 'Valencia, España',
+					},
+				},
+			],
+		})} />
 	</head>
 	<body>
 		<Header />
@@ -220,9 +245,7 @@ const tools = [
 								<span>Project Manager</span>
 							</p>
 							<h1 id="intro-title">
-								<span data-i18n-es="Hola, soy" data-i18n-en="Hi, I'm">Hola, soy</span>
-								{' '}
-								<span>Xedu</span>
+								<span data-i18n-es="Eduardo Gómez Fernández" data-i18n-en="Eduardo Gómez Fernández">Eduardo Gómez Fernández</span>
 							</h1>
 							<p class="location">
 								<span data-i18n-es="Valencia" data-i18n-en="Valencia">Valencia</span>
@@ -765,17 +788,15 @@ const tools = [
 
 	h1 {
 		margin: 0;
-		font-size: clamp(68px, 8vw, 112px);
+		font-size: clamp(36px, 5vw, 64px);
 		font-weight: 700;
 		letter-spacing: -0.075em;
-		line-height: 0.9;
-		white-space: nowrap;
+		line-height: 1;
 	}
 
 	h1 span {
 		display: inline;
 		color: var(--cyan-light);
-		font-size: 1.26em;
 	}
 
 	.location {
@@ -1346,7 +1367,7 @@ const tools = [
 		}
 
 		h1 {
-			font-size: clamp(48px, 7vw, 78px);
+			font-size: clamp(32px, 5.5vw, 48px);
 		}
 	}
 
@@ -1371,11 +1392,7 @@ const tools = [
 		}
 
 		h1 {
-			font-size: clamp(44px, 10.5vw, 64px);
-		}
-
-		h1 span {
-			font-size: 1em;
+			font-size: clamp(28px, 7vw, 40px);
 		}
 
 		.eyebrow {
