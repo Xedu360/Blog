@@ -159,6 +159,31 @@ import { SITE_TITLE, SITE_TITLE_EN } from '../../consts';
 						</span>
 					</div>
 				</a>
+				<a class="project-card" href="/retos-cartas" aria-labelledby="card-challenges-title">
+					<div class="project-cover deck-cover">
+						<img class="deck-project-image" src="/images/retos-cartas-portada.png" alt="" aria-hidden="true" />
+						<span class="project-type" data-i18n-es="Cartas" data-i18n-en="Cards">Cartas</span>
+					</div>
+					<div class="project-content">
+						<h2 id="card-challenges-title" data-i18n-es="Retos Cartas" data-i18n-en="Card Challenges">
+							Retos Cartas
+						</h2>
+						<p>
+							<span
+								data-i18n-es="Saca una carta al azar y descubre qué reto toca según el número."
+								data-i18n-en="Draw a random card and discover which challenge its number selects."
+							>Saca una carta al azar y descubre qué reto toca según el número.</span>
+						</p>
+						<ul class="tag-list" aria-label="Temas" data-i18n-aria-label-es="Temas" data-i18n-aria-label-en="Topics">
+							<li data-i18n-es="Azar" data-i18n-en="Chance">Azar</li>
+							<li data-i18n-es="Cartas" data-i18n-en="Cards">Cartas</li>
+						</ul>
+						<span class="explore-link">
+							<span data-i18n-es="Explorar" data-i18n-en="Explore">Explorar</span>
+							<span aria-hidden="true">↗</span>
+						</span>
+					</div>
+				</a>
 			</section>
 		</main>
 		<Footer />
@@ -307,6 +332,27 @@ import { SITE_TITLE, SITE_TITLE_EN } from '../../consts';
 	.never-symbols span:last-child {
 		color: #ff7777;
 		transform: translateY(-12px);
+	}
+
+	.deck-cover {
+		background:
+			radial-gradient(circle at 50% 50%, rgba(196, 146, 55, 0.18), transparent 42%),
+			linear-gradient(135deg, #302718, #171923 78%);
+	}
+
+	.deck-cover::before,
+	.deck-cover::after {
+		border-color: rgba(241, 216, 138, 0.15);
+	}
+
+	.deck-project-image {
+		position: relative;
+		z-index: 1;
+		width: 110px;
+		height: 170px;
+		object-fit: cover;
+		box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+		transform: rotate(4deg);
 	}
 
 	.coin-project-image {
