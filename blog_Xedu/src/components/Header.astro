@@ -27,7 +27,7 @@ const currentPath = Astro.url.pathname;
 			</a>
 			<a
 				href="/proyectos"
-				class:list={{ active: currentPath.startsWith('/proyectos') || currentPath === '/juego' }}
+				class:list={{ active: currentPath.startsWith('/proyectos') || currentPath === '/juego' || currentPath === '/yo-nunca' }}
 			>
 				<span data-i18n-es="Proyectos" data-i18n-en="Projects">Proyectos</span>
 			</a>

@@ -129,6 +129,36 @@ import { SITE_TITLE, SITE_TITLE_EN } from '../../consts';
 						</span>
 					</div>
 				</a>
+				<a class="project-card" href="/yo-nunca" aria-labelledby="never-have-i-ever-title">
+					<div class="project-cover never-cover">
+						<div class="never-symbols" aria-hidden="true">
+							<span>SÍ</span>
+							<span>NO</span>
+						</div>
+						<span class="project-type" data-i18n-es="Juego" data-i18n-en="Game">Juego</span>
+					</div>
+					<div class="project-content">
+						<h2
+							id="never-have-i-ever-title"
+							data-i18n-es="Yo nunca"
+							data-i18n-en="Never Have I Ever"
+						>Yo nunca</h2>
+						<p>
+							<span
+								data-i18n-es="Descubre quién ha vivido cada frase con una ronda de votaciones para todo el grupo."
+								data-i18n-en="Find out who has experienced each prompt with a voting round for the whole group."
+							>Descubre quién ha vivido cada frase con una ronda de votaciones para todo el grupo.</span>
+						</p>
+						<ul class="tag-list" aria-label="Temas" data-i18n-aria-label-es="Temas" data-i18n-aria-label-en="Topics">
+							<li data-i18n-es="Grupo" data-i18n-en="Group">Grupo</li>
+							<li data-i18n-es="Juego" data-i18n-en="Game">Juego</li>
+						</ul>
+						<span class="explore-link">
+							<span data-i18n-es="Explorar" data-i18n-en="Explore">Explorar</span>
+							<span aria-hidden="true">↗</span>
+						</span>
+					</div>
+				</a>
 			</section>
 		</main>
 		<Footer />
@@ -235,6 +265,48 @@ import { SITE_TITLE, SITE_TITLE_EN } from '../../consts';
 	.coin-cover::before,
 	.coin-cover::after {
 		border-color: rgba(245, 190, 73, 0.13);
+	}
+
+	.never-cover {
+		background:
+			radial-gradient(circle at 50% 50%, rgba(87, 181, 111, 0.17), transparent 42%),
+			linear-gradient(135deg, #182a22, #21181b 78%);
+	}
+
+	.never-cover::before,
+	.never-cover::after {
+		border-color: rgba(121, 206, 132, 0.13);
+	}
+
+	.never-symbols {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		font-family: var(--font-mono);
+		font-size: 19px;
+		font-weight: 700;
+	}
+
+	.never-symbols span {
+		display: grid;
+		width: 82px;
+		height: 52px;
+		place-items: center;
+		border: 1px solid rgba(255, 255, 255, 0.2);
+		border-radius: 12px;
+		background: rgba(8, 11, 16, 0.72);
+		box-shadow: 0 8px 26px rgba(0, 0, 0, 0.2);
+	}
+
+	.never-symbols span:first-child {
+		color: #71dc8f;
+	}
+
+	.never-symbols span:last-child {
+		color: #ff7777;
+		transform: translateY(-12px);
 	}
 
 	.coin-project-image {

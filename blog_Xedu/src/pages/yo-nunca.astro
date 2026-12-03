@@ -1,0 +1,861 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import ProjectBackLink from '../components/ProjectBackLink.astro';
+import { SITE_TITLE, SITE_TITLE_EN } from '../consts';
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<BaseHead
+			title={`Yo nunca | ${SITE_TITLE}`}
+			titleEn={`Never Have I Ever | ${SITE_TITLE_EN}`}
+			description="Juega a Yo nunca con tu grupo: votad sí o no y descubrid cuántas personas han vivido cada situación."
+			descriptionEn="Play Never Have I Ever with your group: vote yes or no and find out how many people have experienced each situation."
+		/>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="project-intro">
+				<p class="eyebrow" data-i18n-es="Proyecto" data-i18n-en="Project">Proyecto</p>
+				<h1 data-i18n-es="Yo nunca" data-i18n-en="Never Have I Ever">Yo nunca</h1>
+				<div class="project-back-slot">
+					<ProjectBackLink />
+				</div>
+				<p>
+					<span
+						data-i18n-es="Indica cuántas personas juegan y descubrid quién ha vivido cada frase. Cada participante vota una vez por ronda."
+						data-i18n-en="Choose how many people are playing and find out who has experienced each prompt. Each participant votes once per round."
+					>Indica cuántas personas juegan y descubrid quién ha vivido cada frase. Cada participante vota una vez por ronda.</span>
+				</p>
+			</section>
+
+			<section class="game-panel" aria-labelledby="game-title">
+				<div class="panel-topline">
+					<div>
+						<p class="panel-kicker" data-i18n-es="Juego para el grupo" data-i18n-en="Group game">
+							Juego para el grupo
+						</p>
+						<h2 id="game-title" data-i18n-es="¿Quién lo ha hecho?" data-i18n-en="Who has done it?">
+							¿Quién lo ha hecho?
+						</h2>
+					</div>
+					<span class="deck-badge">
+						<span aria-hidden="true">▤</span>
+						<span data-deck-count></span>
+						<span data-i18n-es="frases" data-i18n-en="prompts">frases</span>
+					</span>
+				</div>
+
+				<div class="setup-card gate-card" data-gate>
+					<label for="game-password" data-i18n-es="Contraseña" data-i18n-en="Password">
+						Contraseña
+					</label>
+					<p class="setup-help" data-i18n-es="Introduce la contraseña para acceder al juego." data-i18n-en="Enter the password to access the game.">
+						Introduce la contraseña para acceder al juego.
+					</p>
+					<form data-gate-form>
+						<div class="password-controls">
+							<input
+								id="game-password"
+								data-access-password
+								type="password"
+								autocomplete="current-password"
+								required
+							/>
+							<button class="start-button" type="submit">
+								<span data-i18n-es="Entrar" data-i18n-en="Enter">Entrar</span>
+								<span aria-hidden="true">→</span>
+							</button>
+						</div>
+						<p class="setup-error" data-gate-error role="alert" hidden></p>
+					</form>
+				</div>
+
+				<div class="setup-card" data-setup hidden>
+					<label for="participant-count" data-i18n-es="Número de participantes" data-i18n-en="Number of players">
+						Número de participantes
+					</label>
+					<p class="setup-help" data-i18n-es="Cada persona vota una vez por frase." data-i18n-en="Each person votes once per prompt.">
+						Cada persona vota una vez por frase.
+					</p>
+					<div class="setup-controls">
+						<input
+							id="participant-count"
+							data-participant-count
+							type="number"
+							min="1"
+							step="1"
+							value="2"
+							inputmode="numeric"
+						/>
+						<button class="start-button" type="button" data-start>
+							<span data-i18n-es="Empezar" data-i18n-en="Start playing">Empezar</span>
+							<span aria-hidden="true">→</span>
+						</button>
+					</div>
+					<p class="setup-error" data-setup-error role="alert" hidden></p>
+				</div>
+
+				<div class="round-card" data-game hidden>
+					<div class="round-meta">
+						<span data-i18n-es="Frase de la ronda" data-i18n-en="Round prompt">Frase de la ronda</span>
+						<span data-round-number></span>
+					</div>
+					<blockquote class="prompt-card" data-prompt aria-live="polite"></blockquote>
+
+					<div
+						class="vote-progress"
+						role="group"
+						aria-label="Progreso de la ronda"
+						data-i18n-aria-label-es="Progreso de la ronda"
+						data-i18n-aria-label-en="Round progress"
+					>
+						<div class="progress-label">
+							<span data-vote-progress></span>
+							<span data-remaining></span>
+						</div>
+						<div class="progress-track" aria-hidden="true">
+							<div class="progress-fill" data-progress-fill></div>
+						</div>
+					</div>
+
+					<div class="vote-buttons">
+						<button
+							class="vote-button vote-yes"
+							type="button"
+							data-vote="yes"
+							aria-label="Sí"
+							data-i18n-aria-label-es="Sí"
+							data-i18n-aria-label-en="Yes"
+						>
+							<img src="/images/yo-nunca-si.png" alt="" aria-hidden="true" />
+						</button>
+						<button
+							class="vote-button vote-no"
+							type="button"
+							data-vote="no"
+							aria-label="No"
+							data-i18n-aria-label-es="No"
+							data-i18n-aria-label-en="No"
+						>
+							<img src="/images/yo-nunca-no.png" alt="" aria-hidden="true" />
+						</button>
+					</div>
+
+					<div
+						class="scoreboard"
+						aria-label="Resultados de la ronda"
+						data-i18n-aria-label-es="Resultados de la ronda"
+						data-i18n-aria-label-en="Round results"
+					>
+						<div class="score score-yes">
+							<strong data-yes-count>0</strong>
+							<span data-i18n-es="Sí" data-i18n-en="Yes">Sí</span>
+						</div>
+						<div class="score score-total">
+							<strong data-total-count>0</strong>
+							<span data-i18n-es="Votos" data-i18n-en="Votes">Votos</span>
+						</div>
+						<div class="score score-no">
+							<strong data-no-count>0</strong>
+							<span data-i18n-es="No" data-i18n-en="No">No</span>
+						</div>
+					</div>
+
+					<p class="round-status" data-round-status role="status" aria-live="polite"></p>
+					<div class="round-actions">
+						<button class="next-button" type="button" data-next hidden>
+							<span aria-hidden="true">↻</span>
+							<span data-i18n-es="Cambiar frase" data-i18n-en="Next prompt">Cambiar frase</span>
+						</button>
+						<button class="restart-button" type="button" data-restart>
+							<span data-i18n-es="Cambiar participantes" data-i18n-en="Change players">Cambiar participantes</span>
+						</button>
+					</div>
+					<p class="deck-empty" data-deck-empty hidden></p>
+				</div>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<script>
+	import { getCurrentLanguage, type Language } from '../i18n';
+	import { yoNuncaFrases } from '../data/yo-nunca-frases';
+
+	const gatePanel = document.querySelector<HTMLElement>('[data-gate]');
+	const gateForm = document.querySelector<HTMLFormElement>('[data-gate-form]');
+	const accessPasswordInput = document.querySelector<HTMLInputElement>('[data-access-password]');
+	const gateError = document.querySelector<HTMLElement>('[data-gate-error]');
+	const setupPanel = document.querySelector<HTMLElement>('[data-setup]');
+	const gamePanel = document.querySelector<HTMLElement>('[data-game]');
+	const participantCountInput = document.querySelector<HTMLInputElement>('[data-participant-count]');
+	const setupError = document.querySelector<HTMLElement>('[data-setup-error]');
+	const startButton = document.querySelector<HTMLButtonElement>('[data-start]');
+	const promptNode = document.querySelector<HTMLElement>('[data-prompt]');
+	const roundNumberNode = document.querySelector<HTMLElement>('[data-round-number]');
+	const voteProgressNode = document.querySelector<HTMLElement>('[data-vote-progress]');
+	const remainingNode = document.querySelector<HTMLElement>('[data-remaining]');
+	const progressFill = document.querySelector<HTMLElement>('[data-progress-fill]');
+	const yesCountNode = document.querySelector<HTMLElement>('[data-yes-count]');
+	const noCountNode = document.querySelector<HTMLElement>('[data-no-count]');
+	const totalCountNode = document.querySelector<HTMLElement>('[data-total-count]');
+	const roundStatus = document.querySelector<HTMLElement>('[data-round-status]');
+	const nextButton = document.querySelector<HTMLButtonElement>('[data-next]');
+	const restartButton = document.querySelector<HTMLButtonElement>('[data-restart]');
+	const deckEmpty = document.querySelector<HTMLElement>('[data-deck-empty]');
+	const voteButtons = document.querySelectorAll<HTMLButtonElement>('[data-vote]');
+	const deckCount = document.querySelector<HTMLElement>('[data-deck-count]');
+
+	if (
+		!gatePanel ||
+		!gateForm ||
+		!accessPasswordInput ||
+		!gateError ||
+		!setupPanel ||
+		!gamePanel ||
+		!participantCountInput ||
+		!setupError ||
+		!startButton ||
+		!promptNode ||
+		!roundNumberNode ||
+		!voteProgressNode ||
+		!remainingNode ||
+		!progressFill ||
+		!yesCountNode ||
+		!noCountNode ||
+		!totalCountNode ||
+		!roundStatus ||
+		!nextButton ||
+		!restartButton ||
+		!deckEmpty ||
+		!deckCount
+	) {
+		throw new Error('No se han encontrado todos los elementos de Yo nunca.');
+	}
+
+	type Vote = 'yes' | 'no';
+	const usedPhrases = new Set<number>();
+	const phraseCount = yoNuncaFrases.length;
+	let participantCount = 0;
+	let yesCount = 0;
+	let noCount = 0;
+	let roundNumber = 0;
+	let isRoundComplete = false;
+	let hasInvalidPassword = false;
+
+	const messages: Record<
+		Language,
+		{
+			invalidPassword: string;
+			invalidCount: string;
+			progress: (votes: number, total: number) => string;
+			remaining: (count: number) => string;
+			votePrompt: string;
+			result: (yes: number, no: number) => string;
+			noMorePhrases: string;
+			round: (number: number) => string;
+		}
+	> = {
+		es: {
+			invalidPassword: 'La contraseña no es correcta.',
+			invalidCount: 'Introduce un número entero de participantes igual o mayor que 1.',
+			progress: (votes, total) => `${votes} de ${total} votos`,
+			remaining: (count) => `Faltan ${count} votos`,
+			votePrompt: 'Cada persona del grupo debe votar una vez.',
+			result: (yes, no) => `Fin de la ronda: ${yes} Sí y ${no} No.`,
+			noMorePhrases: 'Ya han salido todas las frases. Vuelve a entrar en el proyecto para empezar un mazo nuevo.',
+			round: (number) => `Ronda ${number}`,
+		},
+		en: {
+			invalidPassword: 'That password is incorrect.',
+			invalidCount: 'Enter a whole number of players that is at least 1.',
+			progress: (votes, total) => `${votes} of ${total} votes`,
+			remaining: (count) => `${count} votes left`,
+			votePrompt: 'Everyone in the group should vote once.',
+			result: (yes, no) => `Round complete: ${yes} Yes and ${no} No.`,
+			noMorePhrases: 'All prompts have been used. Leave and reopen the project to start a fresh deck.',
+			round: (number) => `Round ${number}`,
+		},
+	};
+
+	deckCount.textContent = String(phraseCount);
+
+	function updateLocalizedContent() {
+		const language = getCurrentLanguage();
+		if (hasInvalidPassword) gateError.textContent = messages[language].invalidPassword;
+		roundNumberNode.textContent = messages[language].round(roundNumber);
+		voteProgressNode.textContent = messages[language].progress(yesCount + noCount, participantCount);
+		remainingNode.textContent = messages[language].remaining(participantCount - yesCount - noCount);
+		roundStatus.textContent = isRoundComplete
+			? messages[language].result(yesCount, noCount)
+			: messages[language].votePrompt;
+		deckEmpty.textContent = messages[language].noMorePhrases;
+		deckCount.textContent = String(phraseCount - usedPhrases.size);
+	}
+
+	function updateScore() {
+		const total = yesCount + noCount;
+		yesCountNode.textContent = isRoundComplete ? String(yesCount) : '—';
+		noCountNode.textContent = isRoundComplete ? String(noCount) : '—';
+		totalCountNode.textContent = String(total);
+		progressFill.style.width = `${participantCount > 0 ? (total / participantCount) * 100 : 0}%`;
+		updateLocalizedContent();
+	}
+
+	function setVoteButtonsDisabled(disabled: boolean) {
+		voteButtons.forEach((button) => {
+			button.disabled = disabled;
+		});
+	}
+
+	function choosePhrase(): boolean {
+		const availableIndices = yoNuncaFrases
+			.map((phrase) => phrase.id)
+			.filter((id) => !usedPhrases.has(id));
+
+		if (availableIndices.length === 0) return false;
+
+		const index = Math.floor(Math.random() * availableIndices.length);
+		const phraseId = availableIndices[index];
+		const selectedPhrase = yoNuncaFrases.find((phrase) => phrase.id === phraseId);
+		if (!selectedPhrase) throw new Error(`No se ha encontrado la frase ${phraseId}.`);
+
+		usedPhrases.add(phraseId);
+		promptNode.textContent = selectedPhrase.text;
+		roundNumber += 1;
+		yesCount = 0;
+		noCount = 0;
+		isRoundComplete = false;
+		nextButton.hidden = true;
+		deckEmpty.hidden = true;
+		setVoteButtonsDisabled(false);
+		updateScore();
+		return true;
+	}
+
+	function startGame() {
+		const count = Number(participantCountInput.value);
+		if (!Number.isSafeInteger(count) || count < 1) {
+			setupError.textContent = messages[getCurrentLanguage()].invalidCount;
+			setupError.hidden = false;
+			participantCountInput.focus();
+			return;
+		}
+		if (usedPhrases.size >= phraseCount) {
+			setupError.textContent = messages[getCurrentLanguage()].noMorePhrases;
+			setupError.hidden = false;
+			return;
+		}
+
+		participantCount = count;
+		setupError.hidden = true;
+		setupPanel.hidden = true;
+		gamePanel.hidden = false;
+		choosePhrase();
+	}
+
+	gateForm.addEventListener('submit', (event) => {
+		event.preventDefault();
+		if (accessPasswordInput.value !== 'Xedubest') {
+			hasInvalidPassword = true;
+			gateError.textContent = messages[getCurrentLanguage()].invalidPassword;
+			gateError.hidden = false;
+			accessPasswordInput.focus();
+			accessPasswordInput.select();
+			return;
+		}
+
+		hasInvalidPassword = false;
+		gateError.hidden = true;
+		accessPasswordInput.value = '';
+		gatePanel.hidden = true;
+		setupPanel.hidden = false;
+		participantCountInput.focus();
+	});
+
+	function castVote(vote: Vote) {
+		if (isRoundComplete || yesCount + noCount >= participantCount) return;
+
+		if (vote === 'yes') yesCount += 1;
+		else noCount += 1;
+
+		if (yesCount + noCount === participantCount) {
+			isRoundComplete = true;
+			setVoteButtonsDisabled(true);
+			const hasMorePhrases = usedPhrases.size < phraseCount;
+			nextButton.hidden = !hasMorePhrases;
+			deckEmpty.hidden = hasMorePhrases;
+		}
+
+		updateScore();
+	}
+
+	startButton.addEventListener('click', startGame);
+	participantCountInput.addEventListener('keydown', (event) => {
+		if (event.key === 'Enter') startGame();
+	});
+
+	voteButtons.forEach((button) => {
+		button.addEventListener('click', () => {
+			const vote = button.dataset.vote;
+			if (vote === 'yes' || vote === 'no') castVote(vote);
+		});
+	});
+
+	nextButton.addEventListener('click', () => {
+		if (!isRoundComplete) return;
+		choosePhrase();
+	});
+
+	restartButton.addEventListener('click', () => {
+		participantCount = 0;
+		yesCount = 0;
+		noCount = 0;
+		roundNumber = 0;
+		isRoundComplete = false;
+		promptNode.textContent = '';
+		setupPanel.hidden = false;
+		gamePanel.hidden = true;
+		participantCountInput.value = '2';
+		participantCountInput.focus();
+	});
+
+	document.addEventListener('site:languagechange', updateLocalizedContent);
+	updateLocalizedContent();
+</script>
+
+<style>
+	main {
+		padding-top: 62px;
+	}
+
+	.project-intro {
+		display: grid;
+		grid-template-areas:
+			"eyebrow back"
+			"title back"
+			"description description";
+		grid-template-columns: minmax(0, 1fr) auto;
+		column-gap: 24px;
+		max-width: 1220px;
+		margin: 0 auto 40px;
+	}
+
+	.eyebrow {
+		grid-area: eyebrow;
+		margin: 0 0 12px;
+		color: var(--cyan);
+		font-family: var(--font-mono);
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.2em;
+		text-transform: uppercase;
+	}
+
+	.project-intro h1 {
+		grid-area: title;
+		margin: 0;
+		font-size: clamp(40px, 5vw, 68px);
+		letter-spacing: -0.06em;
+		line-height: 1.02;
+	}
+
+	.project-back-slot {
+		display: flex;
+		grid-area: back;
+		align-items: center;
+		justify-content: flex-end;
+	}
+
+	.project-intro > p:last-child {
+		grid-area: description;
+		max-width: 680px;
+		margin: 16px 0 0;
+		color: var(--text-muted);
+		font-size: 17px;
+	}
+
+	.eyebrow,
+	.panel-kicker {
+		color: var(--cyan);
+		font-family: var(--font-mono);
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.2em;
+		text-transform: uppercase;
+	}
+
+	.game-panel {
+		max-width: 920px;
+		margin: 0 auto;
+		padding: clamp(22px, 5vw, 42px);
+		border: 1px solid var(--border);
+		border-radius: 20px;
+		background:
+			radial-gradient(ellipse at 50% 0, rgba(56, 200, 214, 0.07), transparent 55%),
+			rgba(255, 255, 255, 0.025);
+	}
+
+	.panel-topline {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 18px;
+		margin-bottom: 30px;
+	}
+
+	.panel-kicker {
+		margin: 0 0 7px;
+	}
+
+	.panel-topline h2 {
+		margin: 0;
+		font-size: clamp(24px, 4vw, 34px);
+		letter-spacing: -0.04em;
+	}
+
+	.deck-badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 7px;
+		padding: 8px 12px;
+		color: var(--text-muted);
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		font-family: var(--font-mono);
+		font-size: 11px;
+		white-space: nowrap;
+	}
+
+	.deck-badge span:first-child {
+		color: var(--cyan);
+	}
+
+	.setup-card {
+		max-width: 550px;
+		margin: 0 auto;
+		padding: clamp(20px, 4vw, 30px);
+		border: 1px solid var(--border);
+		border-radius: 16px;
+		background: rgba(8, 11, 16, 0.48);
+	}
+
+	.setup-card > label {
+		display: block;
+		margin-bottom: 3px;
+		font-size: 17px;
+		font-weight: 700;
+	}
+
+	.setup-help {
+		margin: 0 0 16px;
+		color: var(--text-muted);
+		font-size: 13px;
+	}
+
+	.setup-controls {
+		display: flex;
+		gap: 10px;
+	}
+
+	.password-controls {
+		display: flex;
+		gap: 10px;
+	}
+
+	.setup-controls input,
+	.password-controls input {
+		width: 110px;
+		min-width: 0;
+		padding: 12px 14px;
+		color: var(--text);
+		border: 1px solid var(--border);
+		border-radius: 10px;
+		background: var(--surface);
+	}
+
+	.setup-controls input:focus-visible,
+	.password-controls input:focus-visible,
+	button:focus-visible {
+		outline: 2px solid var(--cyan);
+		outline-offset: 3px;
+	}
+
+	.start-button,
+	.next-button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 10px;
+		padding: 12px 18px;
+		color: #071114;
+		border: 1px solid rgba(56, 200, 214, 0.6);
+		border-radius: 10px;
+		background: linear-gradient(135deg, #72e1e5, #38c8d6);
+		font: inherit;
+		font-size: 14px;
+		font-weight: 700;
+		cursor: pointer;
+		transition: transform 160ms ease, filter 160ms ease;
+	}
+
+	.start-button:hover,
+	.next-button:hover {
+		transform: translateY(-1px);
+		filter: brightness(1.08);
+	}
+
+	.setup-error {
+		margin: 12px 0 0;
+		color: #ff9a9a;
+		font-size: 13px;
+	}
+
+	.round-card {
+		text-align: center;
+	}
+
+	.round-meta,
+	.progress-label {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		color: var(--muted);
+		font-family: var(--font-mono);
+		font-size: 10px;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	.round-meta span:last-child {
+		color: var(--cyan);
+	}
+
+	.prompt-card {
+		display: grid;
+		min-height: 170px;
+		place-items: center;
+		margin: 16px 0 24px;
+		padding: clamp(24px, 6vw, 48px);
+		border: 1px solid rgba(56, 200, 214, 0.16);
+		border-radius: 16px;
+		background:
+			radial-gradient(ellipse at 50% 0, rgba(56, 200, 214, 0.09), transparent 75%),
+			rgba(7, 10, 15, 0.56);
+		color: var(--text);
+		font-size: clamp(21px, 4vw, 31px);
+		font-weight: 700;
+		letter-spacing: -0.025em;
+		line-height: 1.3;
+		text-align: center;
+	}
+
+	.vote-progress {
+		max-width: 500px;
+		margin: 0 auto 22px;
+	}
+
+	.progress-label {
+		margin-bottom: 8px;
+		letter-spacing: 0.04em;
+		text-transform: none;
+	}
+
+	.progress-track {
+		height: 7px;
+		overflow: hidden;
+		border-radius: 99px;
+		background: rgba(255, 255, 255, 0.09);
+	}
+
+	.progress-fill {
+		width: 0;
+		height: 100%;
+		border-radius: inherit;
+		background: linear-gradient(90deg, #38c8d6, #6fd49b);
+		transition: width 180ms ease;
+	}
+
+	.vote-buttons {
+		display: flex;
+		justify-content: center;
+		gap: clamp(18px, 5vw, 46px);
+		margin: 0 auto 26px;
+	}
+
+	.vote-button {
+		width: min(41%, 290px);
+		padding: 0;
+		border: 0;
+		border-radius: 18px;
+		background: transparent;
+		cursor: pointer;
+		transition: transform 150ms ease, filter 150ms ease;
+	}
+
+	.vote-button:hover:not(:disabled) {
+		transform: translateY(-3px) scale(1.025);
+		filter: brightness(1.1);
+	}
+
+	.vote-button:active:not(:disabled) {
+		transform: scale(0.98);
+	}
+
+	.vote-button:disabled {
+		cursor: not-allowed;
+		filter: grayscale(0.55);
+		opacity: 0.62;
+	}
+
+	.vote-button img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 15px;
+	}
+
+	.scoreboard {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		max-width: 520px;
+		margin: 0 auto;
+		border: 1px solid var(--border);
+		border-radius: 13px;
+		background: rgba(7, 10, 15, 0.46);
+	}
+
+	.score {
+		display: grid;
+		gap: 1px;
+		padding: 13px 10px;
+	}
+
+	.score + .score {
+		border-left: 1px solid var(--border);
+	}
+
+	.score strong {
+		font-family: var(--font-mono);
+		font-size: 24px;
+		line-height: 1.1;
+	}
+
+	.score span {
+		color: var(--text-muted);
+		font-size: 11px;
+	}
+
+	.score-yes strong {
+		color: #64d88c;
+	}
+
+	.score-no strong {
+		color: #ff7474;
+	}
+
+	.score-total strong {
+		color: var(--cyan-light);
+	}
+
+	.round-status {
+		min-height: 24px;
+		margin: 16px 0 0;
+		color: var(--text-muted);
+		font-size: 13px;
+	}
+
+	.round-actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 10px;
+		margin-top: 20px;
+	}
+
+	.next-button {
+		padding: 10px 16px;
+	}
+
+	.restart-button {
+		padding: 10px 15px;
+		color: var(--text-muted);
+		border: 1px solid var(--border);
+		border-radius: 10px;
+		background: rgba(255, 255, 255, 0.025);
+		font: inherit;
+		font-size: 13px;
+		cursor: pointer;
+	}
+
+	.restart-button:hover {
+		color: var(--text);
+		border-color: rgba(215, 228, 238, 0.3);
+	}
+
+	.deck-empty {
+		margin: 16px 0 0;
+		color: #f0c77c;
+		font-size: 13px;
+	}
+
+	[hidden] {
+		display: none !important;
+	}
+
+	@media (max-width: 600px) {
+		main {
+			padding-top: 42px;
+		}
+
+		.project-intro {
+			grid-template-areas:
+				"eyebrow back"
+				"title title"
+				"description description";
+			column-gap: 12px;
+		}
+
+		.project-intro > p:last-child {
+			font-size: 15px;
+		}
+
+		.panel-topline {
+			align-items: flex-start;
+		}
+
+		.deck-badge {
+			gap: 5px;
+			padding: 7px 9px;
+			font-size: 9px;
+		}
+
+		.setup-controls {
+			flex-direction: column;
+		}
+
+		.setup-controls input,
+		.password-controls input {
+			width: 100%;
+		}
+
+		.password-controls {
+			flex-direction: column;
+		}
+
+		.vote-buttons {
+			gap: 12px;
+		}
+
+		.vote-button {
+			width: 47%;
+		}
+	}
+</style>
