@@ -168,6 +168,10 @@ import { SITE_TITLE, SITE_TITLE_EN } from '../consts';
 
 					<p class="round-status" data-round-status role="status" aria-live="polite"></p>
 					<div class="round-actions">
+						<button class="next-button" type="button" data-change-question hidden>
+							<span aria-hidden="true">↻</span>
+							<span data-i18n-es="Cambiar pregunta" data-i18n-en="Change prompt">Cambiar pregunta</span>
+						</button>
 						<button class="next-button" type="button" data-next hidden>
 							<span aria-hidden="true">↻</span>
 							<span data-i18n-es="Cambiar frase" data-i18n-en="Next prompt">Cambiar frase</span>
@@ -206,6 +210,7 @@ import { SITE_TITLE, SITE_TITLE_EN } from '../consts';
 	const noCountNode = document.querySelector<HTMLElement>('[data-no-count]');
 	const totalCountNode = document.querySelector<HTMLElement>('[data-total-count]');
 	const roundStatus = document.querySelector<HTMLElement>('[data-round-status]');
+	const changeQuestionButton = document.querySelector<HTMLButtonElement>('[data-change-question]');
 	const nextButton = document.querySelector<HTMLButtonElement>('[data-next]');
 	const restartButton = document.querySelector<HTMLButtonElement>('[data-restart]');
 	const deckEmpty = document.querySelector<HTMLElement>('[data-deck-empty]');
@@ -231,6 +236,7 @@ import { SITE_TITLE, SITE_TITLE_EN } from '../consts';
 		!noCountNode ||
 		!totalCountNode ||
 		!roundStatus ||
+		!changeQuestionButton ||
 		!nextButton ||
 		!restartButton ||
 		!deckEmpty ||
@@ -305,6 +311,7 @@ import { SITE_TITLE, SITE_TITLE_EN } from '../consts';
 		noCountNode.textContent = isRoundComplete ? String(noCount) : '—';
 		totalCountNode.textContent = String(total);
 		progressFill.style.width = `${participantCount > 0 ? (total / participantCount) * 100 : 0}%`;
+		changeQuestionButton.hidden = total > 0 || usedPhrases.size >= phraseCount;
 		updateLocalizedContent();
 	}
 
@@ -406,6 +413,11 @@ import { SITE_TITLE, SITE_TITLE_EN } from '../consts';
 			const vote = button.dataset.vote;
 			if (vote === 'yes' || vote === 'no') castVote(vote);
 		});
+	});
+
+	changeQuestionButton.addEventListener('click', () => {
+		if (yesCount + noCount !== 0) return;
+		choosePhrase();
 	});
 
 	nextButton.addEventListener('click', () => {
@@ -700,9 +712,11 @@ import { SITE_TITLE, SITE_TITLE_EN } from '../consts';
 		transition: transform 150ms ease, filter 150ms ease;
 	}
 
-	.vote-button:hover:not(:disabled) {
-		transform: translateY(-3px) scale(1.025);
-		filter: brightness(1.1);
+	@media (hover: hover) {
+		.vote-button:hover:not(:disabled) {
+			transform: translateY(-3px) scale(1.025);
+			filter: brightness(1.1);
+		}
 	}
 
 	.vote-button:active:not(:disabled) {
